@@ -29,3 +29,6 @@ Required status check "ci" is failing.
 ```
 
 The pull request was closed without merging. The try matters, because a red cross on a pull request only warns. It is the rule on `main` that stops the merge, also for the owner, since the bypass list is empty.
+
+### Shorter agent rules
+`AGENTS.md` had grown to 430 words, and every session loads it. Most of the detail (merging, reviews, saving tokens, decision records) was already in the feature skills, so it was deleted here, not moved into a new skill. A new skill loads only when an agent decides to use it, which is too weak for safety rules. Those stay in `AGENTS.md`, because cloud threads don't run the safety hook.
