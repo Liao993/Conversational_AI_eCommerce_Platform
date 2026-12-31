@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: thelook
+    description: Public e-commerce dataset, read in place (ADR 001)
+    database: bigquery-public-data
+    schema: thelook_ecommerce
+    tables:
+      - name: distribution_centers

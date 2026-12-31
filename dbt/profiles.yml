@@ -1,0 +1,19 @@
+# No secret here: "oauth" uses the short-lived sign-in that GitHub Actions creates.
+conversational_ecommerce:
+  target: dev
+  outputs:
+    dev: &dev
+      type: bigquery
+      method: oauth
+      project: conversational-ai-ecommerce
+      dataset: analytics_dev
+      location: US
+      threads: 4
+      maximum_bytes_billed: 1000000000
+    ci:
+      <<: *dev
+      dataset: "{{ env_var('DBT_CI_DATASET', 'analytics_ci_pr_0') }}"
+    prod:
+      <<: *dev
+      dataset: analytics_prod
+      maximum_bytes_billed: 2000000000

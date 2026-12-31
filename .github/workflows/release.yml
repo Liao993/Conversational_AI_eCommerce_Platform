@@ -1,0 +1,84 @@
+# A merge that changes dbt/ queues a release. It writes prod only after the owner's click.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: ["dbt/**", .github/workflows/release.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  # What would be deployed. No Google sign-in here.
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write # to cancel an older release that still waits
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.32"
+      - run: uv sync --locked
+      # Otherwise an older run could be approved later and put old code into prod.
+      - name: Cancel older releases that wait for approval
+        run: |
+          waiting=$(gh run list --workflow release.yml --status waiting --json databaseId --jq '.[].databaseId')
+          for id in $waiting; do
+            if [ "$id" -lt "$GITHUB_RUN_ID" ]; then gh run cancel "$id"; fi
+          done
+      - name: List what will be deployed
+        run: |
+          set -o pipefail
+          released=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?status=success&per_page=1" \
+            --jq '.workflow_runs[0].head_sha // ""')
+          {
+            echo "## Pull requests that change dbt/ since the last release"
+            python3 scripts/release_preview.py "$released"
+            echo "## Models that will be built in analytics_prod"
+            uv run dbt ls --quiet --resource-type model --output name \
+              --project-dir dbt --profiles-dir dbt | sed 's/^/- /'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    needs: preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production # waits here for the owner
+    concurrency:
+      group: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.32"
+      - run: uv sync --locked
+      - id: project
+        run: echo "number=$(tr -cd '0-9' < infra/project_number)" >> "$GITHUB_OUTPUT"
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/${{ steps.project.outputs.number }}/locations/global/workloadIdentityPools/github/providers/github
+          service_account: sa-prod@conversational-ai-ecommerce.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+      - run: uv run dbt build --project-dir dbt --profiles-dir dbt --target prod
+      # Storage has no hard stop: 10 GiB are free for dev and prod together.
+      - name: Storage in analytics_prod
+        run: |
+          set -o pipefail
+          bytes=$(bq --project_id=conversational-ai-ecommerce --format=csv --quiet query \
+            --use_legacy_sql=false --maximum_bytes_billed=1000000000 \
+            'SELECT IFNULL(SUM(size_bytes), 0) FROM analytics_prod.__TABLES__' | tail -n 1)
+          echo "Storage in analytics_prod: $bytes bytes (free: 10737418240 for dev and prod)" | tee -a "$GITHUB_STEP_SUMMARY"
