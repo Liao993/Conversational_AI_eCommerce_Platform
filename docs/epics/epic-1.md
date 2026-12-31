@@ -19,3 +19,13 @@ What was built, what went wrong and why each option was chosen. The approved pla
 - **It did nothing on a Mac with Apple's Python.** macOS ships Python 3.9, which can't read the type hint `str | None` without a special import. The hook crashed, and Claude Code treats a crashed hook as "allowed", so every command would have passed. The tests ran on Python 3.13 and could not see it. Fixed with that import, and checked by hand on Python 3.9. The workflow template has the same bug.
 - **Common forms got through,** for example `cat .env*`, `bq rm`, `git push origin +branch`, `git checkout main && git push` and a command split over two lines. Each one is a test now.
 - **The lesson:** a hook that matches text finds the mistakes that somebody thought of. GitHub's ruleset would have refused the pushes to `main` anyway, and that is why the hook is the second line and not the first.
+
+### The proof that a failing pull request can't be merged
+Pull request 2 held one test that always fails. In its [CI run](https://github.com/Liao993/Conversational_AI_eCommerce_Platform/actions/runs/53025641576) the job `check` failed, and the last job `ci` failed with it. A merge was then tried on purpose, and GitHub refused it with HTTP 405:
+
+```text
+Repository rule violations found
+Required status check "ci" is failing.
+```
+
+The pull request was closed without merging. The try matters, because a red cross on a pull request only warns. It is the rule on `main` that stops the merge, also for the owner, since the bypass list is empty.
