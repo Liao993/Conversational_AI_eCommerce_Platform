@@ -73,6 +73,11 @@ run "accounts" {
     condition     = !contains(keys(google_service_account_iam_member.github), "sa-app")
     error_message = "GitHub must not sign in as the app account."
   }
+  # Without it Google refuses every call of the Terraform workflow's plan.
+  assert {
+    condition     = contains(keys(google_project_iam_member.roles), "sa-plan roles/serviceusage.serviceUsageConsumer")
+    error_message = "sa-plan must be able to count its calls on the project."
+  }
   assert {
     condition     = google_storage_bucket_iam_member.state["sa-plan"].role == "roles/storage.objectViewer"
     error_message = "sa-plan runs without a click, so it must not change the state."
