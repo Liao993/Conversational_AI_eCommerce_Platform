@@ -16,9 +16,25 @@ What exists, and what is planned. A part moves from "planned" to "built" in the 
 | Agent rules, skills and safety hook | Built (1.1) | `AGENTS.md`, `.claude/`, `.agents/` |
 | Check command and CI | Built (1.1) | `justfile`, `.github/workflows/ci.yml` |
 | Monthly version updates | Built (1.1) | `.github/dependabot.yml` |
-| Google Cloud project, datasets, accounts, budget and quota | Planned (1.2) | `infra/` |
+| Google Cloud project, datasets, accounts, budget and quota | Code written (1.2), not yet created in Google Cloud | `infra/` |
+| Dev runs in BigQuery as `sa-dev`, without a key | Code written (1.2), runs after the setup | `.github/workflows/dev.yml`, `scripts/dev_checks.py` |
 | dbt project, first model and release | Planned (1.3) | `dbt/` |
 | Google Cloud changes through GitHub | Planned (1.4) | `.github/workflows/` |
+
+## Google Cloud (1.2)
+
+The owner runs `infra/bootstrap.sh` once, then Terraform. After that:
+
+| Account | May do | Who can use it |
+| --- | --- | --- |
+| `sa-dev` | Write `analytics_dev` | A push or a manual run, on any branch |
+| `sa-ci-pr` | Create temporary datasets, read prod | A pull request run |
+| `sa-prod` | Write `analytics_prod` | `main` with the `production` environment |
+| `sa-app` | Read prod | The app, not GitHub |
+| `sa-plan` | Read the setup | A run on `main` |
+| `sa-terraform` | Change the setup | `main` with the `infra` environment |
+
+Decisions: [ADR 002](decisions/ADR-002-sign-in-without-keys.md), [ADR 003](decisions/ADR-003-hard-stop-for-query-cost.md), [ADR 004](decisions/ADR-004-terraform-and-private-state.md).
 
 ## Why there is one required check
 

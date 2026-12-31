@@ -38,6 +38,7 @@ def repo(tmp_path: Path) -> Path:
         "terraform apply",
         "terraform -chdir=infra apply tfplan",
         "terraform -chdir=infra destroy",
+        "bash scripts/terraform.sh -chdir=infra apply tfplan",
         "gcloud auth login",
         "gcloud auth application-default login",
         "gcloud --quiet auth login --no-launch-browser",

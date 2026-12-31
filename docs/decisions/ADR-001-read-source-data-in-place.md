@@ -15,6 +15,6 @@ dbt reads the public tables directly, as sources. The project stores only what d
 
 ## Consequences
 - Google can change or remove the dataset, and our numbers would change with it. Tests on the sources have to show that.
-- Views on the source read the public tables on every query, so the byte cap per query matters (ADR 003, planned in 1.2).
+- Views on the source read the public tables on every query, so the byte cap per query matters (ADR 003).
 - The licence is settled in 2.1, before a model stores data. The first model in 1.3 is a view, so it stores none.
 - We would change this if the source became unstable, or if repeated reads used up the free query limit.
