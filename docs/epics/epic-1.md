@@ -74,6 +74,23 @@ That one column is 2.42 TiB. Without the limits, one run would cost about USD 8.
 ### Dev tables live one year, not 180 days
 The owner asked for a longer life after seeing the setup. Prod tables never expire either way. The cost of the longer time: a forgotten test table uses the free 10 GiB, which dev and prod share, for up to a year. Release checks add up the storage, so it shows there. A change of this value reaches only tables created afterwards, and dev was still empty.
 
+## 1.3 First dbt model and release
+
+### Choices
+- **The first model is a view on the public table of distribution centers.** It is one of the planned models, so it is not thrown away, and it stores no data while the licence question is open (ADR 001).
+- **A CI dataset per pull request** (`analytics_ci_pr_NUMBER`), so two open pull requests can't overwrite each other's tables.
+- **`ci` expects the dbt job to be skipped on `main`.** Google lets `sa-ci-pr` in from a pull request only. The old rule, "every job must succeed", would have failed every run on `main`, so the last job now states what it expects from each job.
+- **sqlfluff reads the SQL with the Jinja templater,** not the dbt one. The dbt templater needs a connection to BigQuery, and a thread has no Google login.
+- **The release cancels waiting runs itself** instead of relying on GitHub's concurrency group (ADR 005).
+
+### The proof that CI removes its dataset after a failure
+A test was broken on purpose (`accepted_values` of the key set to 0). In the [CI run](https://github.com/Liao993/Conversational_AI_eCommerce_Platform/actions/runs/53049520838) dbt reported `FAIL 10`, the job `ci` failed, and the step that removes `analytics_ci_pr_14` still ran.
+
+### What the independent review found
+- **An old release could still reach prod.** Cancelling older waiting runs is not enough: two merges close together, or a rerun of an old release, leave an older run that can be approved later. The deploy job now checks after the click that no newer release exists.
+- **The storage line was misleading.** It showed the size of one dataset next to the 10 GiB that dev and prod share. It now says "this dataset alone". No account may read both datasets, so the total is added up by hand in step 14.
+- **The GitHub token with `actions: write` was visible to all steps of the preview,** also to third-party packages. Only the two steps that call `gh` get it now.
+
 ## 1.4 Later Google Cloud changes through GitHub
 
 `.github/workflows/infra.yml` runs on `main`: `sa-plan` shows the change, the run waits for the owner's click in the environment `infra`, and `sa-terraform` applies it.

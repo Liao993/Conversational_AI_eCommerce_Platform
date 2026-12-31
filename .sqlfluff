@@ -1,0 +1,7 @@
+[sqlfluff]
+dialect = bigquery
+templater = jinja
+
+[sqlfluff:templater:jinja]
+# Knows ref() and source() without a connection to BigQuery.
+apply_dbt_builtins = True

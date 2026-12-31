@@ -7,7 +7,7 @@ What exists, and what is planned. A part moves from "planned" to "built" in the 
 1. A change goes on a branch and gets a pull request.
 2. CI runs `uv run just check`. The ruleset on `main` requires one check, `ci`.
 3. The agent merges when `ci` is green.
-4. Planned (1.3): a merge that changes `dbt/` starts a release, which waits for the owner's click before it writes to `analytics_prod`.
+4. A merge that changes `dbt/` starts a release, which waits for the owner's click before it writes to `analytics_prod` ([ADR 005](decisions/ADR-005-merge-and-release.md)).
 
 ## Parts
 
@@ -18,7 +18,7 @@ What exists, and what is planned. A part moves from "planned" to "built" in the 
 | Monthly version updates | Built (1.1) | `.github/dependabot.yml` |
 | Google Cloud project, datasets, accounts, budget and quota | Built (1.2) | `infra/` |
 | Dev runs in BigQuery as `sa-dev`, without a key | Built (1.2) | `.github/workflows/dev.yml`, `scripts/dev_checks.py` |
-| dbt project, first model and release | Planned (1.3) | `dbt/` |
+| dbt project, first model, CI dataset and release | Built (1.3) | `dbt/`, `.github/workflows/`, `scripts/release_preview.py` |
 | Google Cloud changes through GitHub, one click each | Built (1.4), live test open | `.github/workflows/infra.yml`, `scripts/infra_run.py` |
 
 ## Google Cloud (1.2)

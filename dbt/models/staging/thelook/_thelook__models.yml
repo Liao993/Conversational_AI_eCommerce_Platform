@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: stg_thelook__distribution_centers
+    description: One row per distribution center
+    columns:
+      - name: distribution_center_id
+        description: Key
+        data_tests:
+          - unique
+          - not_null
+      - name: distribution_center_name
+      - name: latitude
+      - name: longitude

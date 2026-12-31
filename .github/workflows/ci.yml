@@ -26,18 +26,53 @@ jobs:
       - run: uv sync --locked
       - run: uv run just check
 
+  # Builds and tests the models in a dataset of this pull request, as sa-ci-pr.
+  dbt:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      DBT_CI_DATASET: analytics_ci_pr_${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.32"
+      - run: uv sync --locked
+      - id: project
+        run: echo "number=$(tr -cd '0-9' < infra/project_number)" >> "$GITHUB_OUTPUT"
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/${{ steps.project.outputs.number }}/locations/global/workloadIdentityPools/github/providers/github
+          service_account: sa-ci-pr@conversational-ai-ecommerce.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+      # If a run dies before the last step, its tables expire after a day. An empty dataset can stay.
+      - id: dataset
+        run: >-
+          bq --location=US mk --dataset --force --default_table_expiration=86400
+          "conversational-ai-ecommerce:$DBT_CI_DATASET"
+      - run: uv run dbt build --project-dir dbt --profiles-dir dbt --target ci
+      - if: always() && steps.dataset.outcome == 'success'
+        run: bq rm -r -f -d "conversational-ai-ecommerce:$DBT_CI_DATASET"
+
   # The only check that the ruleset on main requires. Add every new job to "needs".
   ci:
     if: always()
-    needs: [check]
+    needs: [check, dbt]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Every other job must have succeeded
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
+          CHECK: ${{ needs.check.result }}
+          DBT: ${{ needs.dbt.result }}
+          # dbt runs on pull requests only: Google lets sa-ci-pr in from nowhere else.
+          DBT_EXPECTED: ${{ github.event_name == 'pull_request' && 'success' || 'skipped' }}
         run: |
-          echo "Results: $RESULTS"
-          for result in $RESULTS; do
-            [ "$result" = success ] || exit 1
-          done
+          echo "check: $CHECK, dbt: $DBT (expected $DBT_EXPECTED)"
+          [ "$CHECK" = success ] && [ "$DBT" = "$DBT_EXPECTED" ]

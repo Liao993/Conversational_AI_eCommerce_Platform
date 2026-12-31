@@ -8,7 +8,7 @@ The project must cost nothing. BigQuery gives 1 TiB of queries a month free, the
 
 ## Decision
 - A custom quota: 30 GiB of queries a day for the project, 10 GiB a day for each account.
-- A byte cap on every query: 1 GB in dev and CI, 2 GB in prod. So far only the live test sets it. dbt gets it with its profile (1.3).
+- A byte cap on every query: 1 GB in dev and CI, 2 GB in prod. The live test sets it, and `dbt/profiles.yml` sets it for dbt.
 - A budget of 1 in the billing currency, with emails at 50, 80, 90 and 100%, counted before credits.
 
 ## Alternatives
