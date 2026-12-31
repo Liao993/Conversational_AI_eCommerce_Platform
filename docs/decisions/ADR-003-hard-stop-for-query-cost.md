@@ -8,8 +8,8 @@ The project must cost nothing. BigQuery gives 1 TiB of queries a month free, the
 
 ## Decision
 - A custom quota: 30 GiB of queries a day for the project, 10 GiB a day for each account.
-- A byte cap on every query: 1 GB in dev and CI, 2 GB in prod.
-- A budget of 1 in the billing currency, with emails at 50, 80, 90 and 100%.
+- A byte cap on every query: 1 GB in dev and CI, 2 GB in prod. So far only the live test sets it. dbt gets it with its profile (1.3).
+- A budget of 1 in the billing currency, with emails at 50, 80, 90 and 100%, counted before credits.
 
 ## Alternatives
 - **Only a budget.** It sends emails and stops nothing.
@@ -18,6 +18,6 @@ The project must cost nothing. BigQuery gives 1 TiB of queries a month free, the
 - **The Cloud Quotas API instead of the consumer override.** It is newer and in the main provider, but its examples and quota ids for these two query quotas could not be confirmed. The override needs the beta provider.
 
 ## Consequences
-- Google calls the quota approximate. The byte cap limits each single query.
+- Google calls the quota approximate. The byte cap limits each single query, but the caller sets it and can leave it out. The quota is the only limit that Google always enforces.
 - The quota unit is MiB in the code. Sources disagreed, so the owner compares the numbers in the console before the first query (step 10).
 - Storage has no hard stop. It is checked after releases.

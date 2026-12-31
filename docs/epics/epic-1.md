@@ -46,5 +46,10 @@ The owner tried step 9 (`bash infra/bootstrap.sh`) before step 8 had written the
 - **`google.subject` is the repository id and run id, not GitHub's `sub`.** Google allows 127 bytes, which this repository's name and a long branch name can pass.
 - **The live test is a Python script, not steps in the workflow.** A refusal only counts if it has the expected reason. That logic has its own tests, so a network error can't pass as "refused".
 
+### What the independent review found
+- **`sa-plan` could have overwritten the Terraform state.** It had `storage.objectUser`, to save plans and locks. It runs on `main` without a click, so merged code could have changed the state that `sa-terraform` applies later. It now only reads. 1.4 has to plan with `-lock=false`, and needs a narrow create-only grant if it stores the plan in the bucket.
+- **The byte-cap test could have been answered by the wrong limit.** The very large query is over the cap and over the daily quota, and Google does not say which it checks first. The cap is now proven with a tiny cap on a small table, and the large query records what either limit refuses.
+- **The budget would have stayed silent during a free trial,** because credits lower the counted cost to 0. It now counts the cost before credits.
+
 ### Known gap for 1.4
 Terraform prints ids of budget and billing grants, and they contain the billing account id. In Cloud Shell only the owner sees it. A workflow in this public repo has to mask it before the first run.

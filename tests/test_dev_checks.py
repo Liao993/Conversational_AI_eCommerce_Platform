@@ -23,6 +23,7 @@ def test_cost_of_one_run_and_of_a_daily_job() -> None:
     ("code", "output", "ok"),
     [
         (1, "Access Denied: Dataset analytics_prod", True),
+        (1, "BigQuery error: Access\nDenied: Dataset", True),  # bq wraps lines
         (0, "Created", False),  # it must fail
         (1, "Network unreachable", False),  # and for the right reason
     ],
@@ -44,6 +45,8 @@ def test_every_query_that_runs_has_a_byte_cap(monkeypatch) -> None:
 
     monkeypatch.setattr(dev_checks.subprocess, "run", fake_run)
     dev_checks.bq_query("SELECT 1")
+    dev_checks.bq_query("SELECT 1", cap=10_485_760)
     dev_checks.bq_query("SELECT 1", dry_run=True)
     assert "--maximum_bytes_billed=1000000000" in commands[0]
-    assert "--dry_run" in commands[1]
+    assert "--maximum_bytes_billed=10485760" in commands[1]
+    assert "--dry_run" in commands[2]

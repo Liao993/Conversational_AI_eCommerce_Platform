@@ -1,6 +1,6 @@
 """Step 11, run in GitHub Actions as sa-dev: the sign-in works and the limits hold.
 
-Three things must be refused by Google. The last one is "the broken moment": what a
+Google must refuse writing prod, signing in as sa-prod and large queries. The last one is "the broken moment": what a
 query would read and cost without the limits.
 """
 
@@ -14,7 +14,10 @@ import urllib.request
 
 PROJECT = "conversational-ai-ecommerce"
 CAP_BYTES = 1_000_000_000
-# A very large public table: reading this one column is far above the cap.
+# The cap is proven on a small table with a tiny cap: the daily quota can't refuse this one.
+TINY_CAP_BYTES = 10 * 1024 * 1024
+SMALL_QUERY = "SELECT * FROM `bigquery-public-data.thelook_ecommerce.events`"
+# A very large public table: far above the cap and above the daily quota.
 BIG_QUERY = "SELECT content FROM `bigquery-public-data.github_repos.contents`"
 USD_PER_TIB, FREE_TIB = 6.25, 1
 
@@ -25,17 +28,20 @@ def cost_usd(bytes_read: int) -> tuple[float, float]:
     return tuple(max(0, tib * runs - FREE_TIB) * USD_PER_TIB for runs in (1, 30))
 
 
-def expect_refused(what: str, code: int, output: str, reason: str) -> None:
+def expect_refused(what: str, code: int, output: str, *reasons: str) -> None:
     if code == 0:
         sys.exit(f"FAILED: {what} was allowed. It must be refused.")
-    if reason not in output:
-        sys.exit(f"FAILED: {what} failed, but not with '{reason}':\n{output}")
+    flat = " ".join(output.split())  # bq wraps long errors over several lines
+    if not any(reason in flat for reason in reasons):
+        sys.exit(f"FAILED: {what} failed, but not with any of {reasons}:\n{output}")
     print(f"Refused as expected: {what}\n{output.strip()}\n")
 
 
-def bq_query(sql: str, *, dry_run: bool = False) -> subprocess.CompletedProcess:
+def bq_query(
+    sql: str, *, dry_run: bool = False, cap: int = CAP_BYTES
+) -> subprocess.CompletedProcess:
     """Every query that runs has the byte cap. A dry run is free and reads nothing."""
-    limit = "--dry_run" if dry_run else f"--maximum_bytes_billed={CAP_BYTES}"
+    limit = "--dry_run" if dry_run else f"--maximum_bytes_billed={cap}"
     return subprocess.run(
         ["bq", f"--project_id={PROJECT}", "--format=json", "--quiet", "query"]
         + ["--use_legacy_sql=false", limit, sql],
@@ -137,19 +143,26 @@ def main() -> None:
     code, body = sign_in_as("sa-prod", token)
     expect_refused("signing in as sa-prod from here", code, body, "PERMISSION_DENIED")
 
-    dry = json.loads(must_work(BIG_QUERY, dry_run=True))
-    size = int(dry["statistics"]["query"]["totalBytesProcessed"])
-    result = bq_query(BIG_QUERY)
+    result = bq_query(SMALL_QUERY, cap=TINY_CAP_BYTES)
     expect_refused(
         "a query over its byte cap",
         result.returncode,
         result.stdout + result.stderr,
         "bytes billed",
     )
+
+    dry = json.loads(must_work(BIG_QUERY, dry_run=True))
+    size = int(dry["statistics"]["query"]["totalBytesProcessed"])
+    result = bq_query(BIG_QUERY)
+    # Which of the two limits Google checks first is not documented. Both are a stop.
+    error = result.stdout + result.stderr
+    expect_refused(
+        "a very large query", result.returncode, error, "bytes billed", "uota"
+    )
     one, month = cost_usd(size)
     report(
         f"Query over the cap: `{BIG_QUERY}` would read {size / 2**40:.2f} TiB. "
-        f"Refused at {CAP_BYTES / 1e9:.0f} GB. Without the limits: USD {one:.2f} for one run, "
+        f"Refused: {' '.join(error.split())} Without the limits: USD {one:.2f} for one run, "
         f"USD {month:.2f} as a daily job for 30 days (USD {USD_PER_TIB} per TiB after the free "
         f"{FREE_TIB} TiB)."
     )

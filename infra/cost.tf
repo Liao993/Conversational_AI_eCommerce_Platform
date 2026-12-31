@@ -29,6 +29,8 @@ resource "google_billing_budget" "monthly" {
 
   budget_filter {
     projects = ["projects/${data.google_project.this.number}"]
+    # Otherwise free trial credits bring the cost to 0 and no alert is sent.
+    credit_types_treatment = "EXCLUDE_ALL_CREDITS"
   }
 
   # No currency_code: the amount is in the currency of the billing account.

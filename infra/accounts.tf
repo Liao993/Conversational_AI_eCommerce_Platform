@@ -56,7 +56,7 @@ locals {
   }
 
   state_bucket_roles = {
-    sa-plan      = "roles/storage.objectUser" # reads the state, saves the plan and the lock
+    sa-plan      = "roles/storage.objectViewer" # reads the state only, plans without a lock
     sa-terraform = "roles/storage.admin"
   }
 }

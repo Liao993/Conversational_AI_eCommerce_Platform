@@ -34,6 +34,10 @@ run "cost_controls" {
     condition     = toset([for rule in google_billing_budget.monthly.threshold_rules : rule.threshold_percent]) == toset([0.5, 0.8, 0.9, 1])
     error_message = "Alerts must be at 50, 80, 90 and 100%."
   }
+  assert {
+    condition     = google_billing_budget.monthly.budget_filter[0].credit_types_treatment == "EXCLUDE_ALL_CREDITS"
+    error_message = "Credits must not hide cost from the alerts."
+  }
 }
 
 run "datasets" {
@@ -68,6 +72,10 @@ run "accounts" {
   assert {
     condition     = !contains(keys(google_service_account_iam_member.github), "sa-app")
     error_message = "GitHub must not sign in as the app account."
+  }
+  assert {
+    condition     = google_storage_bucket_iam_member.state["sa-plan"].role == "roles/storage.objectViewer"
+    error_message = "sa-plan runs without a click, so it must not change the state."
   }
 }
 
