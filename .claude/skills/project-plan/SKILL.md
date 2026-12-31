@@ -12,7 +12,7 @@ A new project starts with one plan page in Notion, before any feature. This skil
 2. **Choose the goal before the tools.** For each tool, say why it fits and what we give up. Check limits and prices online, since they change. Mark what is not tested yet, and name the fallback.
 3. **Write the page** from the template below, in Notion. Remove the sections the project does not need. Keep the order, so every plan reads the same way.
 4. **Put the decisions first.** One table at the top holds every open choice, about seven at most: your recommendation and what it gives up. There is no column for the user's answer, because the user comments on the recommendation.
-5. **Review in rounds.** The user comments on the recommendations and says so in chat. Reply in each thread, update the table in the same round, start an agreed recommendation with "Agreed (date)", and list what changed below it, so the user reviews only that part. Start a new round only when a real decision is still open.
+5. **Review in rounds.** The user comments on the recommendations and says so in chat. Reply in each thread in about 6 lines or less, update the table in the same round, start an agreed recommendation with "Agreed (date)", and list what changed below it, so the user reviews only that part. Start a new round only when a real decision is still open. Do not resolve the user's threads unless they ask: the user resolves one when satisfied, and resolving is not approval.
 6. **Finish.** When the user says "confirmed", put the date at the top. Record the choices that are expensive to reverse as the first ADRs in the repo. Create feature pages one at a time, only when each feature starts.
 
 ## Rules
@@ -22,7 +22,6 @@ A new project starts with one plan page in Notion, before any feature. This skil
 - Nothing is built before "confirmed". A question or silence is not a confirmation.
 - Never put secrets in Notion, chat or the repo. Say where to store them.
 - Do not write an assumption as a fact. Say what you checked and what you did not.
-- Answer a comment in its own thread, in about 6 lines or less. Do not resolve the user's threads unless they ask. The user resolves a thread when satisfied, and replies to keep it open. Resolving is not approval.
 - After confirmation, a change to scope, stack or cost goes on this page: highlight it, mark it "Updated (date)", and add one change log line. Changes to one feature go on its own pages.
 
 ## Template
