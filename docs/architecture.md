@@ -16,14 +16,14 @@ What exists, and what is planned. A part moves from "planned" to "built" in the 
 | Agent rules, skills and safety hook | Built (1.1) | `AGENTS.md`, `.claude/`, `.agents/` |
 | Check command and CI | Built (1.1) | `justfile`, `.github/workflows/ci.yml` |
 | Monthly version updates | Built (1.1) | `.github/dependabot.yml` |
-| Google Cloud project, datasets, accounts, budget and quota | Code written (1.2), not yet created in Google Cloud | `infra/` |
-| Dev runs in BigQuery as `sa-dev`, without a key | Code written (1.2), runs after the setup | `.github/workflows/dev.yml`, `scripts/dev_checks.py` |
+| Google Cloud project, datasets, accounts, budget and quota | Built (1.2) | `infra/` |
+| Dev runs in BigQuery as `sa-dev`, without a key | Built (1.2) | `.github/workflows/dev.yml`, `scripts/dev_checks.py` |
 | dbt project, first model and release | Planned (1.3) | `dbt/` |
 | Google Cloud changes through GitHub | Planned (1.4) | `.github/workflows/` |
 
 ## Google Cloud (1.2)
 
-The owner runs `infra/bootstrap.sh` once, then Terraform. After that:
+The owner ran `infra/bootstrap.sh` once, then Terraform. The accounts:
 
 | Account | May do | Who can use it |
 | --- | --- | --- |
