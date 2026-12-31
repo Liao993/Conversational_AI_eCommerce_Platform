@@ -91,6 +91,11 @@ A test was broken on purpose (`accepted_values` of the key set to 0). In the [CI
 - **The storage line was misleading.** It showed the size of one dataset next to the 10 GiB that dev and prod share. It now says "this dataset alone". No account may read both datasets, so the total is added up by hand in step 14.
 - **The GitHub token with `actions: write` was visible to all steps of the preview,** also to third-party packages. Only the two steps that call `gh` get it now.
 
+### The first release
+The owner approved the [release run](https://github.com/Liao993/Conversational_AI_eCommerce_Platform/actions/runs/53050189174) on Dec 31, 2026. It built the view in `analytics_prod`, and both dbt tests passed (PASS=3). The CI datasets were removed. `analytics_prod` and `analytics_dev` each hold 0 bytes of the free 10 GiB, because a view stores no data.
+
+A Dependabot run can sign in to Google and run the dbt tests, so monthly updates are tested like any other change. An update that edits `release.yml` also queues a release after its merge.
+
 ## 1.4 Later Google Cloud changes through GitHub
 
 `.github/workflows/infra.yml` runs on `main`: `sa-plan` shows the change, the run waits for the owner's click in the environment `infra`, and `sa-terraform` applies it.
