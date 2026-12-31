@@ -44,8 +44,8 @@ run "datasets" {
   command = plan
 
   assert {
-    condition     = google_bigquery_dataset.analytics["analytics_dev"].default_table_expiration_ms == 180 * 24 * 60 * 60 * 1000
-    error_message = "Dev tables expire after 180 days."
+    condition     = google_bigquery_dataset.analytics["analytics_dev"].default_table_expiration_ms == 365 * 24 * 60 * 60 * 1000
+    error_message = "Dev tables expire after 365 days."
   }
   assert {
     condition     = google_bigquery_dataset.analytics["analytics_prod"].default_table_expiration_ms == null

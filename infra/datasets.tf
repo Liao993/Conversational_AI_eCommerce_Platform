@@ -1,7 +1,7 @@
 resource "google_bigquery_dataset" "analytics" {
   for_each = {
-    # A dev table that nobody rebuilt for 180 days disappears. One dbt run brings it back.
-    analytics_dev  = 180 * 24 * 60 * 60 * 1000
+    # A dev table that nobody rebuilt for a year disappears. One dbt run brings it back.
+    analytics_dev  = 365 * 24 * 60 * 60 * 1000
     analytics_prod = null
   }
 
