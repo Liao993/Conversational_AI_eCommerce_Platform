@@ -9,6 +9,10 @@ models:
         data_tests:
           - unique
           - not_null
+          - accepted_values:
+              arguments:
+                values: [0]
+                quote: false
       - name: distribution_center_name
       - name: latitude
       - name: longitude
