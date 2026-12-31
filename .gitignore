@@ -27,6 +27,7 @@ dbt/logs/
 *.tfstate.*
 *.tfvars
 tfplan
+.tools/
 
 # Claude Code
 .claude/settings.local.json

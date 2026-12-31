@@ -1,5 +1,4 @@
 # One grouped pull request a month per ecosystem. CI decides: green is merged, red keeps the old version.
-# Terraform is added together with infra/ (step 8), because Dependabot fails on a folder that does not exist.
 version: 2
 updates:
   - package-ecosystem: uv
@@ -19,4 +18,11 @@ updates:
       interval: monthly
     groups:
       actions:
+        patterns: ["*"]
+  - package-ecosystem: terraform
+    directory: /infra
+    schedule:
+      interval: monthly
+    groups:
+      terraform:
         patterns: ["*"]
