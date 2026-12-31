@@ -29,6 +29,8 @@ locals {
       "roles/iam.securityReviewer",
       "roles/iam.workloadIdentityPoolViewer",
       "roles/monitoring.viewer",
+      # The provider counts each call on the project, which needs "services.use".
+      "roles/serviceusage.serviceUsageConsumer",
       "roles/serviceusage.serviceUsageViewer",
     ]
     sa-terraform = [

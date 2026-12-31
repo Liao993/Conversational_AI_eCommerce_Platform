@@ -73,3 +73,23 @@ That one column is 2.42 TiB. Without the limits, one run would cost about USD 8.
 
 ### Dev tables live one year, not 180 days
 The owner asked for a longer life after seeing the setup. Prod tables never expire either way. The cost of the longer time: a forgotten test table uses the free 10 GiB, which dev and prod share, for up to a year. Release checks add up the storage, so it shows there. A change of this value reaches only tables created afterwards, and dev was still empty.
+
+## 1.4 Later Google Cloud changes through GitHub
+
+`.github/workflows/infra.yml` runs on `main`: `sa-plan` shows the change, the run waits for the owner's click in the environment `infra`, and `sa-terraform` applies it.
+
+### Choices
+- **No saved plan file.** The plan saved Terraform plans to the private bucket. `sa-plan` may only read that bucket, so it would have needed a new write grant, and a plan file holds the email and billing id in clear text. Instead, `apply` plans again and compares a fingerprint (SHA-256) of the changes with the one that was shown. If they differ, for example because someone changed something in the console in between, nothing is applied. The other option, a create-only grant on a `plans/` folder, applies the very same file but keeps a copy of the private values and needs clean-up.
+- **All Terraform output goes through one filter.** The repo and its logs are public, and ids of budget and billing grants contain the billing account id. `scripts/infra_run.py` captures the output and hides billing ids and email addresses before anything is printed. GitHub's own masking was the other option, but it needs the values to be read first.
+- **Every run waits, also with no changes.** That is what the test run of step 16 shows. The workflow starts only when the Terraform code or the workflow changes, so there are few useless clicks.
+
+### What went wrong
+- **`sa-plan` could read, but not count its calls.** The provider sends every call with the project to count it on (`user_project_override`), which needs `serviceusage.services.use`. None of the read roles of `sa-plan` holds it, so it gets `roles/serviceusage.serviceUsageConsumer`. Found by reading the roles before the first run, not by a failure. Only the owner can apply this first grant, because the workflow that could is the one that needs it.
+
+### What the independent review found
+- **The fingerprint was built from private values.** It is printed in the public log, so someone who knew the rest of a change could have tested guesses of the email against it. It is now built after the private values are hidden. The price: a change of only the email between plan and apply would not be noticed, and only the owner can make one.
+- **The click depends on a GitHub setting that the code can't see.** A job that names an environment without a required reviewer runs at once. The owner set up `infra` in step 5, and the test run has to show that it waits.
+
+### What this workflow can't change
+- **Grants on the billing account.** `sa-terraform` may manage budgets, not who may see the billing account. Such a change runs in Cloud Shell.
+- **A new Google service.** `infra/bootstrap.sh` turns services on, so it runs again in Cloud Shell.
