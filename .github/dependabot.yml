@@ -1,0 +1,22 @@
+# One grouped pull request a month per ecosystem. CI decides: green is merged, red keeps the old version.
+# Terraform is added together with infra/ (step 8), because Dependabot fails on a folder that does not exist.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      python:
+        patterns: ["*"]
+    ignore:
+      # dbt-metricflow, needed for the metrics in 3.1, still asks for dbt-core below 1.13.
+      - dependency-name: dbt-core
+        versions: [">=1.13"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

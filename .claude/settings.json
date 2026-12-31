@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "autoCompactWindow": 150000,
+  "enabledPlugins": {
+    "marketing@synced": false,
+    "design@synced": false,
+    "data@synced": false,
+    "pdf-viewer@synced": false,
+    "cowork-plugin-management@synced": false
+  },
+  "skillOverrides": {
+    "android-widget-builder": "off",
+    "iphone-widget-builder": "off",
+    "artifact-emulator": "off",
+    "built-in-browser": "off",
+    "chrome-browser": "off",
+    "computer-use": "off",
+    "canvas-design": "off",
+    "data-project-planner": "off",
+    "deep-research": "off",
+    "docs": "off",
+    "docx": "off",
+    "pptx": "off",
+    "xlsx": "off",
+    "pdf": "off",
+    "google-workspace": "off",
+    "human-authorship-score": "off",
+    "import-memory": "off",
+    "linkedin-networking-workflow": "off",
+    "linkedin-post-generator": "off",
+    "morning": "off",
+    "skill-creator": "off"
+  },
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(~/.config/gcloud/**)",
+      "Bash(terraform apply *)",
+      "Bash(gcloud auth login *)",
+      "Bash(git push --force *)",
+      "Bash(git push origin main *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Edit|Write|NotebookEdit|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

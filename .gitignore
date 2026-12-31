@@ -1,1 +1,32 @@
 .DS_Store
+
+# Secrets and Google logins
+.env
+.env.*
+!.env.example
+*.pem
+application_default_credentials.json
+*service-account*.json
+*service_account*.json
+gha-creds-*.json
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+
+# Terraform: the state and saved plans hold private values, the lock file is committed
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+tfplan
+
+# Claude Code
+.claude/settings.local.json
