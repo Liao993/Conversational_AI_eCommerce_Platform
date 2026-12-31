@@ -53,3 +53,20 @@ The owner tried step 9 (`bash infra/bootstrap.sh`) before step 8 had written the
 
 ### Known gap for 1.4
 Terraform prints ids of budget and billing grants, and they contain the billing account id. In Cloud Shell only the owner sees it. A workflow in this public repo has to mask it before the first run.
+
+### Creating the setup in Cloud Shell
+`terraform plan` first failed with HTTP 403, "Caller does not have required permission to use project", although the same person had just created the project. It worked after `export GOOGLE_OAUTH_ACCESS_TOKEN="$(gcloud auth print-access-token)"`, which makes Terraform use the sign-in of `gcloud`. The likely cause is that Terraform was using other credentials than `gcloud`. This was not confirmed. **Lesson:** two tools in the same shell do not always sign in the same way.
+
+Terraform then created all 44 parts. The quota and budget numbers in the console matched the code, so the unit of the quota is MiB.
+
+### The broken moment: what the limits stopped
+From the [live test](https://github.com/Liao993/Conversational_AI_eCommerce_Platform/actions/runs/53046947654), Dec 31, 2026. All refusals came from Google on the first run.
+
+| Tried, signed in as `sa-dev` | Google's answer |
+| --- | --- |
+| Create a table in `analytics_prod` | `Access Denied` |
+| Sign in as `sa-prod` from a branch | `Permission 'iam.serviceAccounts.getAccessToken' denied` |
+| Read a small table with a 10 MiB cap | `Query exceeded limit for bytes billed` |
+| `SELECT content FROM bigquery-public-data.github_repos.contents` | `Query exceeded limit for bytes billed: 1000000000. 2665528426496 or higher required.` |
+
+That one column is 2.42 TiB. Without the limits, one run would cost about USD 8.90 after the free 1 TiB, and a job that runs it every day about USD 448 in 30 days (USD 6.25 per TiB). Nothing was read, so it cost nothing. The daily quota of 30 GiB would also have refused it, but the byte cap answered first.
