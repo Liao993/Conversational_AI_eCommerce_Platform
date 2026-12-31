@@ -6,6 +6,9 @@ is blocked too, and a command built at run time gets through. The real limit is
 that the agent's own account has no rights on production.
 """
 
+# macOS runs this with its own Python 3.9, which cannot read "str | None" without it.
+from __future__ import annotations
+
 import json
 import re
 import subprocess
@@ -13,12 +16,12 @@ import sys
 
 # Google logins: the folder gcloud keeps them in, key files, and the CI login file.
 GOOGLE_LOGIN = (
-    r"\.config/gcloud/|application_default_credentials"
+    r"\.config/gcloud\b|application_default_credentials"
     r"|service[-_]account[\w.-]*\.json|gha-creds-[\w.-]*\.json"
 )
 
 SECRET_PATH = re.compile(
-    r"((^|/)\.env(\.(?!example)[\w.-]+)?$|\.pem$|(^|/)id_(rsa|ed25519)$"
+    r"((^|[/*])\.env(?!\.example\b)([.*?-]|$)|\.pem$|(^|/)id_(rsa|ed25519)$"
     rf"|{GOOGLE_LOGIN})"
 )
 
@@ -28,14 +31,27 @@ COMMAND_RULES = [
     (r"\bdbt\b[^;&|\n]*\s-t[\s=]*['\"]?prod\b", "production target"),
     (r"\bterraform\b[^;&|\n]*\s(apply|destroy)\b", "Terraform change"),
     (r"\bgcloud\b[^;&|\n]*\sauth\b[^;&|\n]*\slogin\b", "Google login"),
-    (r"(^|[\s/='\"<])\.env(\.(?!example)\w+)?($|[\s'\";|&)])", "secret file"),
     (
-        r"\b(drop\s+(table|schema|catalog|database|view|volume)|truncate\s+table)\b",
+        r"(^|[\s/:='\"<*])\.env(?!\.example\b)($|[\s.*?'\";|&)<>-])",
+        "secret file",
+    ),
+    (r"\bbq\b[^;&|\n]*\srm\b", "drop"),
+    (
+        r"\b(drop\s+((materialized|external|snapshot)\s+)?(table|schema|catalog|database|view|volume)|truncate\s+table)\b",
         "drop",
     ),
-    (r"\bgit\b[^;&|\n]*\bpush\b[^;&|\n]*\s(--force\S*|-f)\b", "force push"),
     (
-        r"\bgit\b[^;&|\n]*\bpush\b[^;&|\n]*(\s|:)\+?(refs/heads/)?main($|[\s'\";|&)])",
+        r"\bgit\b[^;&|\n]*\bpush\b[^;&|\n]*\s(--force|--mirror|-[a-z]*f|\+\S)",
+        "force push",
+    ),
+    (r"\bgit\b[^;&|\n]*\bpush\b[^;&|\n]*\s--all\b", "push to main"),
+    (
+        r"\bgit\s+(checkout|switch)\s+main\b(?!.*\b(checkout|switch)\b)"
+        r".*\bgit\b[^;&|\n]*\bpush\b",
+        "push to main",
+    ),
+    (
+        r"\bgit\b[^;&|\n]*\bpush\b[^;&|\n]*(\s|:)\+?(refs/heads/)?main($|[\s'\";|&)<>])",
         "push to main",
     ),
 ]
@@ -54,7 +70,7 @@ def current_branch(cwd: str) -> str:
 
 def reason_to_block(tool: str, tool_input: dict, branch: str) -> str | None:
     if tool == "Bash":
-        command = tool_input.get("command", "")
+        command = tool_input.get("command", "").replace("\\\n", " ")
         for pattern, reason in COMMAND_RULES:
             if re.search(pattern, command, re.IGNORECASE):
                 return reason

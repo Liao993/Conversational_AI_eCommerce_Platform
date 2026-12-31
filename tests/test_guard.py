@@ -44,6 +44,22 @@ def repo(tmp_path: Path) -> Path:
         "cat ~/.config/gcloud/application_default_credentials.json",
         "cp my-service-account.json /tmp/x",
         "cat gha-creds-1a2b.json",
+        "grep -r token ~/.config/gcloud",
+        "cat .env.production.local",
+        "cat .env-prod",
+        "cat .env*",
+        "git show HEAD:.env",
+        "bq rm -r -f analytics_dev",
+        "bq --location=US rm -t analytics_dev.orders",
+        "bq query 'drop materialized view analytics_dev.orders'",
+        "git push -uf origin feature",
+        "git push origin +HEAD:feature",
+        "git push --all",
+        "git push --mirror",
+        "git push origin main>log",
+        "git push origin \\\n  main",
+        "git checkout main && git push",
+        "terraform -chdir=infra \\\n  apply",
     ],
 )
 def test_blocks_command(command: str, repo: Path) -> None:
@@ -55,6 +71,9 @@ def test_blocks_command(command: str, repo: Path) -> None:
     [
         "cat .env.example",
         "git push -u origin feature",
+        "git push -u origin fix-main-menu",
+        "git checkout main && git pull",
+        "git checkout main && git pull && git checkout -b x && git push -u origin x",
         "uv run just check",
         "dbt build --target dev",
         "dbt build --target ci --vars 'env: prod_like'",
@@ -90,6 +109,15 @@ def test_blocks_file(path: str, repo: Path) -> None:
 )
 def test_allows_file(path: str, repo: Path) -> None:
     assert run_guard("Read", repo, file_path=path) == 0
+
+
+@pytest.mark.parametrize("glob", ["*.env", ".env*", ".env.*"])
+def test_blocks_glob(glob: str, repo: Path) -> None:
+    assert run_guard("Grep", repo, glob=glob) == 2
+
+
+def test_blocks_search_in_google_login_folder(repo: Path) -> None:
+    assert run_guard("Grep", repo, path="/home/me/.config/gcloud") == 2
 
 
 def test_blocks_plain_push_on_main(repo: Path) -> None:

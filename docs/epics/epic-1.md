@@ -14,3 +14,8 @@ What was built, what went wrong and why each option was chosen. The approved pla
 - **The check command holds only what exists.** It starts with ruff and pytest. sqlfluff, dbt and Terraform join with the first code they check. An empty check is green and proves nothing.
 - **Dependabot for Terraform waits for `infra/`,** because it fails on a folder that does not exist.
 - **The hook tests were written first.** 17 of 39 failed against the hook of the workflow template: all of them production commands and Google login files, which the template leaves to each project.
+
+### What the independent review found in the safety hook
+- **It did nothing on a Mac with Apple's Python.** macOS ships Python 3.9, which can't read the type hint `str | None` without a special import. The hook crashed, and Claude Code treats a crashed hook as "allowed", so every command would have passed. The tests ran on Python 3.13 and could not see it. Fixed with that import, and checked by hand on Python 3.9. The workflow template has the same bug.
+- **Common forms got through,** for example `cat .env*`, `bq rm`, `git push origin +branch`, `git checkout main && git push` and a command split over two lines. Each one is a test now.
+- **The lesson:** a hook that matches text finds the mistakes that somebody thought of. GitHub's ruleset would have refused the pushes to `main` anyway, and that is why the hook is the second line and not the first.
