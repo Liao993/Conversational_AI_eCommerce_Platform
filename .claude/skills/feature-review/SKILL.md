@@ -30,8 +30,7 @@ The building agent writes it as soon as the last build step is ticked, without b
 
 Read first:
 
-- **Summary:** what is on the main branch, in a few plain sentences.
-- **How it works:** at most five numbered steps that follow the data or the request from start to end, with one architecture or flow diagram when it helps. The user's "how" questions are answered here.
+- **How it works:** one or two sentences on what is on the main branch, then at most five numbered steps that follow the data or the request from start to end, with one architecture or flow diagram when it helps. The user's "how" questions are answered here.
 - **Three decisions:** one table with Decision, Other option, Why this one, and Price we pay. Pick the three an interviewer would ask about, from the plan answers, the build and the user's questions.
 - **Production and company scale:** one table with the columns Area, Our project in production, Why that is enough for us, At a company or with 100 times the data, and Build it when. It teaches what fits the size of an application, and what would be over-engineering. Use three or four areas, only the ones this feature really touched: performance, monitoring, failure modes, security, cost, data quality, schema changes, scheduling and retries, data ownership. Prefer an area that earlier reviews did not cover. Use real numbers from this feature. If something was not measured, say so.
 - **Say it in an interview:** a story of about five sentences (problem, what I did, hardest part, result), then three likely questions as closed toggles with short answers. The user answers out loud before opening each one, and can write "quiz me" for a short practice round in chat. The user does not write the code, so the story says what they decided, ran and checked, and that an AI agent wrote the code.
@@ -40,7 +39,7 @@ Read first:
 Reference, read when needed:
 
 - **Files created or changed:** one table with File, Step, Purpose, Skill and GitHub link, sorted by step. Step is the subfeature and the step, such as "14.2, step 11". Purpose is one sentence: what the file does and why it matters. Skill names the area (DE data engineering, AE analytics engineering, AI AI engineering, SE software engineering) and two to four standard terms that the file really shows, such as "DE: data ingestion, idempotency, ACID writes". Do not list functions or paste code. Under the table, one closed toggle may hold up to six questions to ask when building this again with new data.
-- **Verification:** the evidence, one table with Check, Subfeature ("all" if it covers everything), Result with its link, and What it caught. Keep the real order of testing: tests during a step, full check, independent review, CI, real files in the sandbox, release, row count checks, the user's check by hand. Leave out a row that did not happen. Under it, one line on what was not tested.
+- **What was checked:** at most three lines: what was run, with links to the pull requests that hold the results, what it caught, and what was not tested.
 - **Different from the plan:** a short list. Leave the approved plan as it is. Update another plan only when a later step would be wrong without it.
 - **Lessons and next steps:** up to three one-line lessons, taken from "Claude's notes", then the next steps. Each next step says where it goes, as in the next section.
 
