@@ -70,3 +70,6 @@ From the [live test](https://github.com/Liao993/Conversational_AI_eCommerce_Plat
 | `SELECT content FROM bigquery-public-data.github_repos.contents` | `Query exceeded limit for bytes billed: 1000000000. 2665528426496 or higher required.` |
 
 That one column is 2.42 TiB. Without the limits, one run would cost about USD 8.90 after the free 1 TiB, and a job that runs it every day about USD 448 in 30 days (USD 6.25 per TiB). Nothing was read, so it cost nothing. The daily quota of 30 GiB would also have refused it, but the byte cap answered first.
+
+### Dev tables live one year, not 180 days
+The owner asked for a longer life after seeing the setup. Prod tables never expire either way. The cost of the longer time: a forgotten test table uses the free 10 GiB, which dev and prod share, for up to a year. Release checks add up the storage, so it shows there. A change of this value reaches only tables created afterwards, and dev was still empty.
