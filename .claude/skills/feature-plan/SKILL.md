@@ -49,6 +49,8 @@ One page per project, next to the project plan, never one per feature. It has a 
 ### Implementation
 With two or more subfeatures, Implementation holds what they share, and each subfeature gets a page under it, named like "15.1 Name". A build session reads Implementation and only the page of the subfeature it builds, which saves tokens. Implementation says so in its top callout. With one subfeature there are no pages under it, and everything is on Implementation.
 
+The user does not read the agent's sections, so keep them closed. On Implementation and on each subfeature page, put Done when, Facts for the build, What I tested, How it is tested and Production and risks inside one closed toggle titled "For the agent (you can skip this)". "Claude's notes" on Questions & notes is a closed toggle too. Build order, the pull requests, the build steps and "Your actions" stay outside.
+
 Sections of Implementation, in this order:
 - **Done when:** the acceptance criteria, and one line on what is left out.
 - **Facts for the build:** only what the building agent cannot find in the repo or on the other pages, such as source rules, fixed values and known traps. When the plan is written before an earlier feature is built, list here what it expects from that feature. Leave the section out when it is empty.
