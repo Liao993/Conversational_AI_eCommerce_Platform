@@ -17,8 +17,6 @@ jobs:
     permissions:
       contents: read
       actions: write # to cancel an older release that still waits
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,12 +28,16 @@ jobs:
       - run: uv sync --locked
       # Otherwise an older run could be approved later and put old code into prod.
       - name: Cancel older releases that wait for approval
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           waiting=$(gh run list --workflow release.yml --status waiting --json databaseId --jq '.[].databaseId')
           for id in $waiting; do
             if [ "$id" -lt "$GITHUB_RUN_ID" ]; then gh run cancel "$id"; fi
           done
       - name: List what will be deployed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
           released=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?status=success&per_page=1" \
@@ -56,9 +58,17 @@ jobs:
     concurrency:
       group: release
     permissions:
+      actions: read
       contents: read
       id-token: write
     steps:
+      # A release that was approved late must not put old code over newer code.
+      - name: Refuse if a newer release exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow release.yml --limit 1 --json databaseId --jq '.[0].databaseId')
+          [ "$latest" = "$GITHUB_RUN_ID" ] || { echo "::error::A newer release exists: $latest. Approve that one."; exit 1; }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -81,4 +91,4 @@ jobs:
           bytes=$(bq --project_id=conversational-ai-ecommerce --format=csv --quiet query \
             --use_legacy_sql=false --maximum_bytes_billed=1000000000 \
             'SELECT IFNULL(SUM(size_bytes), 0) FROM analytics_prod.__TABLES__' | tail -n 1)
-          echo "Storage in analytics_prod: $bytes bytes (free: 10737418240 for dev and prod)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Storage in analytics_prod alone: $bytes bytes. Free: 10737418240 for dev and prod together." | tee -a "$GITHUB_STEP_SUMMARY"

@@ -9,7 +9,7 @@ The agent merges its own pull requests when CI is green. Writing `analytics_prod
 ## Decision
 - A pull request builds and tests the models as `sa-ci-pr` in its own dataset, `analytics_ci_pr_NUMBER`, which the same job removes.
 - A merge that changes `dbt/` starts `release.yml`. A preview job without a Google sign-in lists the merges since the last successful release and the models. The deploy job waits in the `production` environment, then runs `dbt build` as `sa-prod`.
-- A new release cancels older ones that still wait, so an old approval can't put old code into prod.
+- A new release cancels older ones that still wait. After the click, the deploy also refuses to run if a newer release exists, so an old approval can't put old code into prod.
 
 ## Alternatives
 - **Release on every merge without a click.** Faster, but nothing stops a wrong model before it reaches prod.

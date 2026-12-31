@@ -51,7 +51,7 @@ jobs:
           workload_identity_provider: projects/${{ steps.project.outputs.number }}/locations/global/workloadIdentityPools/github/providers/github
           service_account: sa-ci-pr@conversational-ai-ecommerce.iam.gserviceaccount.com
       - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
-      # The expiry is the backstop if a run dies before the last step.
+      # If a run dies before the last step, its tables expire after a day. An empty dataset can stay.
       - id: dataset
         run: >-
           bq --location=US mk --dataset --force --default_table_expiration=86400

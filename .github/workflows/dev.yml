@@ -58,4 +58,4 @@ jobs:
           bytes=$(bq --project_id=conversational-ai-ecommerce --format=csv --quiet query \
             --use_legacy_sql=false --maximum_bytes_billed=1000000000 \
             'SELECT IFNULL(SUM(size_bytes), 0) FROM analytics_dev.__TABLES__' | tail -n 1)
-          echo "Storage in analytics_dev: $bytes bytes (free: 10737418240 for dev and prod)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Storage in analytics_dev alone: $bytes bytes. Free: 10737418240 for dev and prod together." | tee -a "$GITHUB_STEP_SUMMARY"
