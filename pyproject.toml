@@ -1,0 +1,22 @@
+[project]
+name = "conversational-ai-ecommerce"
+version = "0.1.0"
+description = "Ask questions about an e-commerce business in plain English, answered from tested BigQuery tables"
+requires-python = "==3.13.*"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.8",
+    "rust-just==1.60.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
