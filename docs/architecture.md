@@ -19,7 +19,7 @@ What exists, and what is planned. A part moves from "planned" to "built" in the 
 | Google Cloud project, datasets, accounts, budget and quota | Built (1.2) | `infra/` |
 | Dev runs in BigQuery as `sa-dev`, without a key | Built (1.2) | `.github/workflows/dev.yml`, `scripts/dev_checks.py` |
 | dbt project, first model, CI dataset and release | Built (1.3) | `dbt/`, `.github/workflows/`, `scripts/release_preview.py` |
-| Google Cloud changes through GitHub, one click each | Built (1.4), live test open | `.github/workflows/infra.yml`, `scripts/infra_run.py` |
+| Google Cloud changes through GitHub, one click each | Built (1.4) | `.github/workflows/infra.yml`, `scripts/infra_run.py` |
 
 ## Google Cloud (1.2)
 
