@@ -94,7 +94,8 @@ Some steps only the user can do: logins, permissions, secrets, uploads and appro
 
 ## Shared rules
 - A feature is one row in the feature database: a feature page (goal and links only) with the subpages Feature plan (what the user reads and approves), Implementation (how it is built, with the ticks), Questions & notes, and Review & Learning. The status is only in the top line of the Feature plan. Notion keeps why, what and what we learned; GitHub keeps code, proof and docs. Link, do not copy. An older feature without an Implementation page has those sections in its Feature plan.
-- **Questions & notes:** "Your questions" belongs to the user, so never edit or tick it, and do not answer it before the review. "Claude's notes" belongs to the agent: add lines with a targeted edit and never replace the page.
+- **Questions & notes:** "Your questions" belongs to the user, so never edit or tick it, and do not answer it before the review. "Claude's notes" belongs to the agent: add lines with a targeted edit and never replace the page. Questions are numbered Q1, Q2 and so on (parts are Q2a, Q2b), and a number never changes.
+- **Agent text stays closed:** anything written only for an agent, a one-line footer too, goes inside a closed toggle titled "For the agent (you can skip this)". Only what the user has to read or review stays open.
 - Reply in chat with one line and a link; anything long goes in Notion. Explain the problem, the cause and why an option was chosen, briefly and never invented, since this is article material.
 - Never write an approval the user did not give in chat. The approved Feature plan with its Implementation page and subfeature pages, and the rows of the Metrics page it names, is the only spec. The user's newest answer wins; if unclear, ask.
 - Never put a secret in Notion or chat; say where to paste it.
