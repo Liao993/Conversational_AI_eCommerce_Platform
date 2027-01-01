@@ -55,12 +55,17 @@ The approved plan of a finished feature stays as it is.
 | Useful only at a larger size | Stays in "Production and company scale", with its trigger |
 
 ## Comments in rounds
-- The user reviews the whole page at once and comments in Notion, which does not notify the agent. A round starts when the user says so in chat, for example "check F1.2". Do not answer in the middle of a round, while the user is still typing.
-- In each round, read all open comments with the comment tool, which quotes the text each one belongs to, answer every one in its thread, and update the page once, in the same round. A reply alone does not change the page. Update every section an answer affects, so the page says one thing.
-- Answer in the same comment thread, in about 6 lines or less, with a small example. If it needs more, change the page text itself and point to it. Never add a section with answers to the page. If a thread comes loose from the page, post the answer again as a new comment on the new text. Send one chat line per round, not per comment.
-- Resolve threads only when the user asks, for example "resolve the answered ones", and leave out those with an open question or choice. The user replies in a thread to keep it open. Resolving is not approval.
-- Edit pages in place; never create a new page per change. While a comment is open, change its text with a targeted edit after you replied, because replacing the page or the table row removes the thread from view.
-- Change what the comment asks for and keep the rest of the layout.
+These rules are the same in `project-plan`, `feature-plan` and `feature-review`. "Chat" is the conversation with the agent: the project chat or a thread, or the terminal.
+- **Start of a round.** The user comments on the whole page in Notion, which does not notify the agent, and then writes "check the plan" or "check F1.2" in chat. Do not answer before that, while the user is still typing.
+- **Answer where the comment is.** Read all open comments with the comment tool, which quotes the text each one belongs to. Answer every one in its own thread, in about 6 lines or less, with a small example. If it needs more, change the page and point to it. Never add a section with answers to the page. Say what you would improve and why, and disagree when you have a reason.
+- **Change the page in the same round,** once, in every place the answer affects, so the page says one thing. Edit in place and never create a new page per change. Change what the comment asks for and keep the rest of the layout.
+- **Show what changed.** Highlight the changed text in yellow, and remove the yellow of the round before. If the page has a change log, add one line: date, what, why. If a round rewrites most of the page, say so in chat and highlight only what the user must decide.
+- **Keep what was learned.** Before a thread is resolved, write everything in it that matters for building into the page: open if the user should know it, in the closed agent toggle if only an agent needs it. In a project plan, put it there as "Notes for the Feature plans", one line per feature. Nobody reads old comments during a build.
+- **Who resolves.** The user resolves a thread, and that means "I understand". A reply to a comment that only asked for an edit starts with "Done:", so the user can close it without reading on. The agent resolves those itself when its Notion connection can; on plans below Business it can't. Reply in a thread to keep it open. Resolving is not an approval, and an open thread does not stop one.
+- **Keep threads attached.** Change commented text with small edits after you replied, because replacing the block or the table row cuts the thread loose from the page. If that happens, post the answer again as a new comment on the new text.
+- **Chat stays short:** one message per round, with what changed and what to read next. A question asked in chat is answered in chat.
+- **Final version.** The page is clean before anything is built: no yellow, no open comments. If a few are still open and the user asks for the final version, do not start another round. Answer them, write what matters into the page, remove the yellow and resolve them. If the connection can't resolve, send the links of the open ones so the user can close them. Ask first only if a comment would change the scope, the cost or a decision.
+- **Next step** only after the user's own words in chat: "confirmed", "approve F1.2", "1.1 done" or "done". Silence, a question or a resolved comment is not a yes. The newest answer wins.
 
 ## Finish, and what comes next
 1. After writing the page, reply with one line and its link, and ask the user to comment and write "check F1.2", or to write "done".
