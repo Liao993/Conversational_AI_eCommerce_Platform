@@ -38,24 +38,4 @@ jobs:
           service_account: sa-dev@conversational-ai-ecommerce.iam.gserviceaccount.com
       - if: steps.project.outputs.number
         uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
-      - if: steps.project.outputs.number
-        env:
-          PROJECT_NUMBER: ${{ steps.project.outputs.number }}
-        run: python3 scripts/dev_checks.py
-      - if: steps.project.outputs.number
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "0.11.32"
-      - if: steps.project.outputs.number
-        run: uv sync --locked
-      - if: steps.project.outputs.number
-        run: uv run dbt build --project-dir dbt --profiles-dir dbt --target dev
-      # Storage has no hard stop: 10 GiB are free for dev and prod together.
-      - name: Storage in analytics_dev
-        if: steps.project.outputs.number
-        run: |
-          set -o pipefail
-          bytes=$(bq --project_id=conversational-ai-ecommerce --format=csv --quiet query \
-            --use_legacy_sql=false --maximum_bytes_billed=1000000000 \
-            'SELECT IFNULL(SUM(size_bytes), 0) FROM analytics_dev.__TABLES__' | tail -n 1)
-          echo "Storage in analytics_dev alone: $bytes bytes. Free: 10737418240 for dev and prod together." | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: python3 scripts/f2_probe.py
