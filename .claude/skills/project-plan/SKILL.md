@@ -12,7 +12,7 @@ A new project starts with one plan page in Notion, before any feature. This skil
 2. **Choose the goal before the tools.** For each tool, say why it fits and what we give up. Check limits and prices online, since they change. Mark what is not tested yet, and name the fallback.
 3. **Write the page** from the template below, in Notion. Remove the sections the project does not need. Keep the order, so every plan reads the same way.
 4. **Put the decisions first.** One table at the top holds every open choice, about seven at most: your recommendation and what it gives up. There is no column for the user's answer, because the user comments on the recommendation.
-5. **Review in rounds.** The user comments on the recommendations and says so in chat. Reply in each thread in about 6 lines or less, update the table in the same round, start an agreed recommendation with "Agreed (date)", and list what changed below it, so the user reviews only that part. Start a new round only when a real decision is still open. Change commented text with small edits, because rewriting the block cuts the thread loose from the page. If that happens, put the answer on the page too. Do not resolve the user's threads unless they ask: the user resolves one when satisfied, and resolving is not approval.
+5. **Review in rounds.** The user comments in Notion and writes "check the plan" in chat. Follow "How we talk" in section 5 of the template. Update the table in the same round, start an agreed recommendation with "Agreed (date)", and list what changed below it, so the user reviews only that part. Start a new round only when a real decision is still open. Change commented text with small edits, because rewriting the block cuts the thread loose from the page. If that happens, post the answer again as a new comment on the new text. Never add a section with answers to the page. Resolve threads only when the user asks, for example "resolve the answered ones", and leave out those with an open question or choice. Resolving is not approval.
 6. **Finish.** When the user says "confirmed", put the date at the top. Record the choices that are expensive to reverse as the first ADRs in the repo. Then create a short page for every feature, all in one go: goal, subfeatures, done when, and the user's part, copied from the feature table. Write no build details yet. `feature-plan` adds them just before each build, because details written early go out of date.
 
 ## Rules
@@ -86,6 +86,18 @@ Text in *italics* is a note for the writer. Remove it from the finished page.
 | 3. Full Feature plan, just before its build | Agent | You write "approve F1" |
 | 4. Build one subfeature at a time | Agent | You have read its files and write "1.1 done" |
 | 5. Review & Learning | Agent, then you | You write "done" |
+
+### How we talk
+
+| You | The agent |
+| --- | --- |
+| Comment on anything in Notion, then write "check the plan" or "check F1" in chat, because Notion does not notify the agent | Answers every comment in its own thread, in about 6 lines or less, and changes the page itself. In chat it says only what changed and what to read next |
+| Not happy with an answer? Reply in the same thread | Answers it in the next round |
+| Write "resolve the answered ones", so you do not have to close comments by hand | Resolves them, and leaves open those with a question or a choice for you |
+| Ask something in chat | Answers in chat, in a few lines |
+| Write "confirmed", "approve F1", "1.1 done" or "done" | Goes to the next step. Nothing else counts as a yes: not silence, not a question, not a resolved comment |
+
+Open comments do not stop you from confirming. The newest answer wins.
 
 *Put sections 6 to 9 in one closed toggle titled "For the agent (you can skip this)".*
 
