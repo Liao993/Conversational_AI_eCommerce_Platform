@@ -68,7 +68,7 @@ A long session pays for its old output on every turn, and the ticks, "Claude's n
 - The user should not have to notice a failed release. While one waits or runs, look at its status yourself: in a Claude project with a scheduled check, at most three and further apart each time, otherwise when the session continues. If part of it failed, find the cause, reproduce it in a test, open the fix, and tell the user what happened in plain words. Tick the step only after you saw the result.
 
 ## When to stop
-Apart from the hand-over and "Files to read", stop only for: a step of the user, a missing approval, or a change that materially alters scope, architecture, security, cost or production setup. When you stop, say what you need and where to answer, as in the hand-over. While you wait, do the work that does not depend on the answer.
+Apart from the hand-over and "Files to read", stop only for: a step of the user, a missing approval, or a change that materially alters scope, architecture, security, cost or production setup. When you stop, say what you need and where to answer, as in the hand-over. A question that needs reading goes under "Waiting for you", as in "When something new comes up". While you wait, do the work that does not depend on the answer.
 
 ## After the last step
 When every build step is ✅, do "Files to read" for the last subfeature. A fresh Sonnet session writes the review page with `feature-review` after the user writes that it is done. Do not write it here.
@@ -86,7 +86,7 @@ Some steps only the user can do: logins, permissions, secrets, uploads, approval
 - **Material difference** (scope, architecture, security, cost, production setup, or an agreed decision): stop. Update the plan in place, mark the changed text in color with "Updated (date)", add the change log line, and ask the user to review only the changed lines. Continue after the user agrees in chat. If it also changes the project plan, follow the next section.
 
 ## When something new comes up
-The agent or the user finds something during the build that the plans do not have. The user decides in chat, and the agent updates every page, so the user never has to carry a change from one page to another.
+The agent or the user finds something during the build that the plans do not have. The user decides, and the agent updates every page, so the user never has to carry a change from one page to another.
 
 | What it is | Where it goes | Does the user say yes first? |
 | --- | --- | --- |
@@ -95,7 +95,7 @@ The agent or the user finds something during the build that the plans do not hav
 | Something useful with its own topic | The project plan, as a new feature | Yes |
 | A change to another feature, or to the order, tools or cost | The project plan, and the pages of that feature | Yes |
 
-1. Ask in chat in a few lines: what was found, where it belongs, what it costs in time or money, and your recommendation. Meanwhile go on with the work that does not depend on it.
+1. Ask in Notion, at the top of Questions & notes, in a small table "Waiting for you": what was found, where it belongs, what it costs in time or money, and your recommendation, short but complete. In chat send one or two lines with the link, because the user may be on a phone. The user answers in a comment on that row and writes "check F1.2", or answers in chat. Meanwhile go on with the work that does not depend on it. Write the answer into the pages it affects, then remove the row, and the heading when it is empty.
 2. After the yes, update the project plan: find it by searching Notion for its title, and change only the rows it touches. Mark them yellow with "Updated (date)" and add one change log line. The yellow goes away at the next update.
 3. A new feature gets the next free number, and its place in the table shows when it is built. Existing numbers never change. Create its short page in the same step. It is not approved yet, and it gets its own Feature plan before its build.
 4. Tell the user in one line what changed, with the link, and continue the current feature. Build the new one first only if the current one needs it.
