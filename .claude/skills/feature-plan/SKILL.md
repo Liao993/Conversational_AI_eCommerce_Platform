@@ -20,7 +20,7 @@ With separate approvals, apply the table to the subfeature the user names, or el
 
 ## Start
 1. Every feature starts from a confirmed project plan in Notion. If there is none, stop and use the `project-plan` skill.
-2. Start from the feature page. If the feature has no page yet, create the row from the "AI Agent Cowork Template" and name it with its number and title, for example "F1.2 User login". Create feature pages one at a time, only when each feature starts. If the project has no such database, ask where feature pages should go.
+2. Start from the feature page. If the feature has no page yet, create the row from the "AI Agent Cowork Template" and name it with its number and title, for example "F1.2 User login". Right after the project plan is confirmed, every feature gets a short page: only the Goal section of its Feature plan, with "Short page, not approved" in the top line. The decisions and the Implementation page follow just before the build, because details written early go out of date. The user reads all short pages in one go, and that is not an approval to build. If the project has no such database, ask where feature pages should go.
 3. Read the feature page, then only the subpage for the current phase. Read only the parts of the project plan that this feature needs.
 
 ## Research, only when needed
@@ -78,8 +78,8 @@ Some steps only the user can do: logins, permissions, secrets, uploads and appro
 ## Comments in rounds
 - The user reviews the whole page at once and comments in Notion, which does not notify the agent. A round starts when the user says so in chat, for example "check F1.2". Do not answer in the middle of a round, while the user is still typing.
 - In each round, read all open comments with the comment tool, which quotes the text each one belongs to, answer every one in its thread, and update the page once, in the same round. A reply alone does not change the page. Update every section an answer affects, so the page says one thing.
-- Answer in the same comment thread, in about 6 lines or less, with a small example. Put a longer answer at the bottom of that subpage and leave a pointer in the thread. Send one chat line per round, not per comment.
-- Do not resolve the user's threads unless they ask. The user resolves a thread when satisfied, and replies to keep it open. Resolving is not approval.
+- Answer in the same comment thread, in about 6 lines or less, with a small example. If it needs more, change the page text itself and point to it. Never add a section with answers to the page. If a thread comes loose from the page, post the answer again as a new comment on the new text. Send one chat line per round, not per comment.
+- Resolve threads only when the user asks, for example "resolve the answered ones", and leave out those with an open question or choice. The user replies in a thread to keep it open. Resolving is not approval.
 - Edit pages in place; never create a new page per change. While a comment is open, change its text with a targeted edit after you replied, because replacing the page or the table row removes the thread from view.
 - Update the decision table too, not only the sections. Repeat rounds until the plan is final. Do not only answer: say what you would improve in the plan and why, and disagree when you have a reason. The user replies only to disagree or to ask more.
 - The user need not sort their comments. One that could change the plan gets a full answer and an update. One that asks to learn ("why do we do this?", "how does this work?") gets two or three lines and never holds up the approval; for more depth the user writes it under "Your questions", and the review answers it with the real code and numbers. An idea for the workflow waits for the round after the review.

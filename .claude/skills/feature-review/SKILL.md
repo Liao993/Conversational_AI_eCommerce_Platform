@@ -57,8 +57,8 @@ The approved plan of a finished feature stays as it is.
 ## Comments in rounds
 - The user reviews the whole page at once and comments in Notion, which does not notify the agent. A round starts when the user says so in chat, for example "check F1.2". Do not answer in the middle of a round, while the user is still typing.
 - In each round, read all open comments with the comment tool, which quotes the text each one belongs to, answer every one in its thread, and update the page once, in the same round. A reply alone does not change the page. Update every section an answer affects, so the page says one thing.
-- Answer in the same comment thread, in about 6 lines or less, with a small example. Put a longer answer at the bottom of that subpage and leave a pointer in the thread. Send one chat line per round, not per comment.
-- Do not resolve the user's threads unless they ask. The user resolves a thread when satisfied, and replies to keep it open. Resolving is not approval.
+- Answer in the same comment thread, in about 6 lines or less, with a small example. If it needs more, change the page text itself and point to it. Never add a section with answers to the page. If a thread comes loose from the page, post the answer again as a new comment on the new text. Send one chat line per round, not per comment.
+- Resolve threads only when the user asks, for example "resolve the answered ones", and leave out those with an open question or choice. The user replies in a thread to keep it open. Resolving is not approval.
 - Edit pages in place; never create a new page per change. While a comment is open, change its text with a targeted edit after you replied, because replacing the page or the table row removes the thread from view.
 - Change what the comment asks for and keep the rest of the layout.
 
