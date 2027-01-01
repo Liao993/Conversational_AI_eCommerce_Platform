@@ -21,7 +21,7 @@ With separate approvals, apply the table to the subfeature the user names, or el
 ## Start
 1. Every feature starts from a confirmed project plan in Notion. If there is none, stop and use the `project-plan` skill.
 2. Start from the feature page. If the feature has no page yet, create the row from the "AI Agent Cowork Template" and name it with its number and title, for example "F1.2 User login". Right after the project plan is confirmed, every feature gets a short page: only the Goal section of its Feature plan, with "Short page, not approved" in the top line. The decisions and the Implementation page follow just before the build, because details written early go out of date. The user reads all short pages in one go, and that is not an approval to build. If the project has no such database, ask where feature pages should go.
-3. Read the feature page, then only the subpage for the current phase. Read only the parts of the project plan that this feature needs.
+3. Read the feature page, then only the subpage for the current phase. Read only the parts of the project plan that this feature needs, with its line under "Notes for the Feature plans".
 
 ## Research, only when needed
 Only when the feature needs a tool or method that is new to the user and not chosen in the project plan: add a Research subpage, compare the options and recommend one.
@@ -76,14 +76,22 @@ Some steps only the user can do: logins, permissions, secrets, uploads and appro
 - A step that deletes data comes only after a check that a copy exists somewhere else. Mark it as permanent.
 
 ## Comments in rounds
-- The user reviews the whole page at once and comments in Notion, which does not notify the agent. A round starts when the user says so in chat, for example "check F1.2". Do not answer in the middle of a round, while the user is still typing.
-- In each round, read all open comments with the comment tool, which quotes the text each one belongs to, answer every one in its thread, and update the page once, in the same round. A reply alone does not change the page. Update every section an answer affects, so the page says one thing.
-- Answer in the same comment thread, in about 6 lines or less, with a small example. If it needs more, change the page text itself and point to it. Never add a section with answers to the page. If a thread comes loose from the page, post the answer again as a new comment on the new text. Send one chat line per round, not per comment.
-- Resolve threads only when the user asks, for example "resolve the answered ones", and leave out those with an open question or choice. The user replies in a thread to keep it open. Resolving is not approval.
-- Edit pages in place; never create a new page per change. While a comment is open, change its text with a targeted edit after you replied, because replacing the page or the table row removes the thread from view.
-- Update the decision table too, not only the sections. Repeat rounds until the plan is final. Do not only answer: say what you would improve in the plan and why, and disagree when you have a reason. The user replies only to disagree or to ask more.
+These rules are the same in `project-plan`, `feature-plan` and `feature-review`. "Chat" is the conversation with the agent: the project chat or a thread, or the terminal.
+- **Start of a round.** The user comments on the whole page in Notion, which does not notify the agent, and then writes "check the plan" or "check F1.2" in chat. Do not answer before that, while the user is still typing.
+- **Answer where the comment is.** Read all open comments with the comment tool, which quotes the text each one belongs to. Answer every one in its own thread, in about 6 lines or less, with a small example. If it needs more, change the page and point to it. Never add a section with answers to the page. Say what you would improve and why, and disagree when you have a reason.
+- **Change the page in the same round,** once, in every place the answer affects, so the page says one thing. Edit in place and never create a new page per change. Change what the comment asks for and keep the rest of the layout.
+- **Show what changed.** Highlight the changed text in yellow, and remove the yellow of the round before. If the page has a change log, add one line: date, what, why. If a round rewrites most of the page, say so in chat and highlight only what the user must decide.
+- **Keep what was learned.** Before a thread is resolved, write everything in it that matters for building into the page: open if the user should know it, in the closed agent toggle if only an agent needs it. In a project plan, put it there as "Notes for the Feature plans", one line per feature. Nobody reads old comments during a build.
+- **Who resolves.** The user resolves a thread, and that means "I understand". A reply to a comment that only asked for an edit starts with "Done:", so the user can close it without reading on. The agent resolves those itself when its Notion connection can; on plans below Business it can't. Reply in a thread to keep it open. Resolving is not an approval, and an open thread does not stop one.
+- **Keep threads attached.** Change commented text with small edits after you replied, because replacing the block or the table row cuts the thread loose from the page. If that happens, post the answer again as a new comment on the new text.
+- **Chat stays short:** one message per round, with what changed and what to read next. A question asked in chat is answered in chat.
+- **Final version.** The page is clean before anything is built: no yellow, no open comments. If a few are still open and the user asks for the final version, do not start another round. Answer them, write what matters into the page, remove the yellow and resolve them. If the connection can't resolve, send the links of the open ones so the user can close them. Ask first only if a comment would change the scope, the cost or a decision.
+- **Next step** only after the user's own words in chat: "confirmed", "approve F1.2", "1.1 done" or "done". Silence, a question or a resolved comment is not a yes. The newest answer wins.
+
+Only for a Feature plan:
+- Update the decision table too, not only the sections. Repeat rounds until the plan is final. The user replies only to disagree or to ask more.
 - The user need not sort their comments. One that could change the plan gets a full answer and an update. One that asks to learn ("why do we do this?", "how does this work?") gets two or three lines and never holds up the approval; for more depth the user writes it under "Your questions", and the review answers it with the real code and numbers. An idea for the workflow waits for the round after the review.
-- Highlight the changed text in color, mark it "Updated (date)", and add one line to the change log at the bottom of the Feature plan: date, what, why. The change log holds only changes to the plan, one line each. There is one per feature and no version numbers, because Notion keeps the page history.
+- The change log at the bottom of the Feature plan holds only changes to the plan. There is one per feature and no version numbers, because Notion keeps the page history.
 - Changes to project scope, stack or cost go on the project plan. Everything else stays on the feature's pages.
 
 ## Approval, and what comes next
@@ -105,6 +113,6 @@ Some steps only the user can do: logins, permissions, secrets, uploads and appro
 ## Changing this workflow
 Change the workflow at most once per feature, in one round after its review, because many small updates cost more tokens than a build. Until then the user collects ideas under "Your questions". Then:
 1. Say in a line or two what would change and why, and wait for the user's yes.
-2. Change the workflow repo in one pull request. Git history is the change log. The "Which skill now" table, some "Shared rules" and the first five "Comments in rounds" rules repeat across the three feature skills. Change every copy together.
+2. Change the workflow repo in one pull request. Git history is the change log. The "Which skill now" table and some "Shared rules" repeat across the three feature skills, and the shared "Comments in rounds" rules are also in `project-plan`. Change every copy together.
 3. Copy the changed skills into each project repo that uses them, offer the same change to any skills saved in the user's account, and update the Notion feature template if it is affected.
 4. Features already in progress finish on the old version unless the user says otherwise.
