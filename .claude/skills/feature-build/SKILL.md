@@ -8,13 +8,13 @@ description: "Build and verify one feature from its approved Feature plan, one s
 Second of three skills for one feature: `feature-plan`, then **`feature-build`**, then `feature-review`. The building agent builds, verifies and merges, one pull request at a time. One session builds one subfeature, or a part of it.
 
 ## Which skill now
-Take the first row that fits, and load that skill if it is not this one.
+Take the first row that fits, and load that skill if it is not this one. "15.1 done" during the build means that the user has read the files of that subfeature. "done" after the review page exists closes the feature.
 
 | State of the feature | Skill |
 | --- | --- |
 | No Feature plan, no approval in its top line, or comments or approval on the plan | `feature-plan` |
 | Approved, and a build step is still ⬜, also a step of the user | `feature-build` |
-| Every build step ✅, or comments on the Review & Learning page, or "done" | `feature-review` |
+| Every build step ✅ and the user wrote that the last subfeature is done, or comments on the Review & Learning page, or "done" | `feature-review` |
 
 With separate approvals, apply the table to the subfeature the user names, or else the first unfinished one. "check F1.2" means the Review page once every build step is ✅, and the Feature plan before that. The user pastes one link, usually the feature page; "Start" below says which pages to open. A bare link to a feature that is not approved: say so and stop.
 
@@ -32,9 +32,16 @@ With separate approvals, apply the table to the subfeature the user names, or el
 5. Verify as below, then merge as below.
 6. Before you tick, add up to three lines for this pull request to the table under "Claude's notes": subfeature, what happened, what we did, the lesson, and the pull request. The session closes later, and the review is written from these lines. Write nothing if nothing is worth remembering.
 7. After the merge, tick all steps of that pull request and add its link in one update, without reading the page again. When the subfeature's last step is ticked, tick its row in "Build order" too. On the approved pages, change only the ticks, the links, the change log on the Feature plan, the status of a metric that is now released, and what the user agreed to.
-8. Go on to the next pull request of this session. Do not stop to report progress. At the end, hand over.
+8. Go on to the next pull request of this session. Do not stop to report progress. At the end of the subfeature, do "Files to read" below.
 
 **Questions during the build:** answer in chat, in a few lines, what the user needs for a step or asks you directly. What they write under "Your questions" is for the review: do not answer it, and do not remind them of it.
+
+## Files to read, after each subfeature
+When the last step of a subfeature is ticked, the user reads its code before anything else is built.
+- Add one table at the top of Questions & notes, without reading the page: heading "Files to read: 15.1", columns File, New or Changed, Read or Skim, What it does, Skill, GitHub link. Take the files from the merged diff, one row per file, and link the changed lines for a changed file. "Read" is for logic: SQL and dbt YAML, scripts, workflows, Terraform. "Skim" is for tests and docs. Leave out generated lock files. Skill names the area (DE, AE, AI, SE) and two to four standard terms that the file really shows.
+- Then stop: ask the user to read the files, write numbered questions under "Your questions", and write "15.1 done" in the project chat. Save the state under "Claude's notes" and resolve the thread.
+- Do not answer the questions now, and do not write on the Review & Learning page. All answers go there once, after the last subfeature.
+- When the user writes "15.1 done", the next session builds the next subfeature, or after the last one writes the review with `feature-review`.
 
 ## Hand over to a fresh session
 A long session pays for its old output on every turn, and the ticks, "Claude's notes" and merged code hold all the next one needs.
@@ -61,10 +68,10 @@ A long session pays for its old output on every turn, and the ticks, "Claude's n
 - The user should not have to notice a failed release. While one waits or runs, look at its status yourself: in a Claude project with a scheduled check, at most three and further apart each time, otherwise when the session continues. If part of it failed, find the cause, reproduce it in a test, open the fix, and tell the user what happened in plain words. Tick the step only after you saw the result.
 
 ## When to stop
-Apart from the hand-over, stop only for: a step of the user, a missing approval, or a change that materially alters scope, architecture, security, cost or production setup. When you stop, say what you need and where to answer, as in the hand-over. While you wait, do the work that does not depend on the answer.
+Apart from the hand-over and "Files to read", stop only for: a step of the user, a missing approval, or a change that materially alters scope, architecture, security, cost or production setup. When you stop, say what you need and where to answer, as in the hand-over. While you wait, do the work that does not depend on the answer.
 
 ## After the last step
-When every build step is ✅, hand over as above: a fresh Sonnet session writes the review page with `feature-review`. Do not write it here.
+When every build step is ✅, do "Files to read" for the last subfeature. A fresh Sonnet session writes the review page with `feature-review` after the user writes that it is done. Do not write it here.
 
 ## Steps of the user
 Some steps only the user can do: logins, permissions, secrets, uploads, approvals, and work this session cannot reach. They have the user under Who, and "Your actions" explains them under the same number.

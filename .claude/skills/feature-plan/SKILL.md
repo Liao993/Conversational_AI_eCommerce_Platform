@@ -14,7 +14,7 @@ Take the first row that fits, and load that skill if it is not this one.
 | --- | --- |
 | No Feature plan, no approval in its top line, or comments or approval on the plan | `feature-plan` |
 | Approved, and a build step is still ⬜, also a step of the user | `feature-build` |
-| Every build step ✅, or comments on the Review & Learning page, or "done" | `feature-review` |
+| Every build step ✅ and the user wrote that the last subfeature is done, or comments on the Review & Learning page, or "done" | `feature-review` |
 
 With separate approvals, apply the table to the subfeature the user names, or else the first unfinished one. "check F1.2" means the Review page once every build step is ✅, and the Feature plan before that. The user pastes one link, usually the feature page; open the Feature plan from there, and other subpages only when needed. A bare link to a feature that is not approved: say so and stop.
 

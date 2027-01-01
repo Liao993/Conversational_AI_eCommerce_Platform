@@ -14,7 +14,7 @@ Take the first row that fits, and load that skill if it is not this one.
 | --- | --- |
 | No Feature plan, no approval in its top line, or comments or approval on the plan | `feature-plan` |
 | Approved, and a build step is still ⬜, also a step of the user | `feature-build` |
-| Every build step ✅, or comments on the Review & Learning page, or "done" | `feature-review` |
+| Every build step ✅ and the user wrote that the last subfeature is done, or comments on the Review & Learning page, or "done" | `feature-review` |
 
 "check F1.2" means the Review page once every build step is ✅, and the Feature plan before that. With separate approvals, apply the table to the subfeature the user names, or else the first unfinished one.
 
@@ -24,7 +24,7 @@ Take the first row that fits, and load that skill if it is not this one.
 3. For a round of comments on a page that is already written, read only the Review page and its comments. Open the Feature plan or a pull request only when a comment needs it.
 
 ## The page
-The building agent writes it as soon as the last build step is ticked, without being asked. The user reads it to learn what was built and to explain it in an interview at the level of a mid to senior engineer. Explain what matters and why, not syntax. Keep the first part a five-minute read: one sentence per cell, tables as wide as the page, only the sections below, and no section that just repeats another.
+The building agent writes it once, when the user writes that the last subfeature is done. Until then the page stays empty. The user reads it to learn what was built and to explain it in an interview at the level of a mid to senior engineer. Explain what matters and why, not syntax. Keep the first part a five-minute read: one sentence per cell, tables as wide as the page, only the sections below, and no section that just repeats another.
 
 **The user's questions:** answer every line under "Your questions" inside the section where it fits, as part of the text, not as a list of questions and answers. Put the number where its answer starts, such as (Q3). The page opens with a table "Where your questions are answered": number, a few words, section. If a question has no number, give it the next one in that table and leave the user's section as it is. Use a diagram when it explains faster. Only a question that fits in no section goes at the end of the page, under "Other questions". Leave the user's own section as it is.
 
@@ -36,9 +36,8 @@ Read first:
 - **Say it in an interview:** a story of about five sentences (problem, what I did, hardest part, result), then three likely questions as closed toggles with short answers. The user answers out loud before opening each one, and can write "quiz me" for a short practice round in chat. The user does not write the code, so the story says what they decided, ran and checked, and that an AI agent wrote the code.
 - **Explain it back** (in chat, not on the page): when the page is ready, ask the user for one decision, one failure and one trade-off in their own words, without notes. Answer each in a few lines: what was right, what was missing, and what a senior engineer would add. The user can skip it.
 
-Reference, read when needed. Put the next three sections inside one closed toggle titled "Reference (open when needed)":
+Reference, read when needed. Put the next two sections inside one closed toggle titled "Reference (open when needed)":
 
-- **Files created or changed:** one table with File, Step, Purpose, Skill and GitHub link, sorted by step. Step is the subfeature and the step, such as "14.2, step 11". Purpose is one sentence: what the file does and why it matters. Skill names the area (DE data engineering, AE analytics engineering, AI AI engineering, SE software engineering) and two to four standard terms that the file really shows, such as "DE: data ingestion, idempotency, ACID writes". Do not list functions or paste code. Under the table, one closed toggle may hold up to six questions to ask when building this again with new data.
 - **What was checked:** at most three lines: what was run, with links to the pull requests that hold the results, what it caught, and what was not tested.
 - **Different from the plan:** a short list. Leave the approved plan as it is. Update another plan only when a later step would be wrong without it.
 - **Lessons and next steps:** up to three one-line lessons, taken from "Claude's notes", then the next steps. Each next step says where it goes, as in the next section.
@@ -51,7 +50,7 @@ The approved plan of a finished feature stays as it is.
 | What was found | Where it goes |
 | --- | --- |
 | A bug, or something the plan promised | A small fix now, before the user says "done" |
-| A small improvement with no new decision | One small pull request, noted under next steps |
+| A small improvement with no new decision | Noted under next steps and built with the next feature |
 | A new ability or a new design decision | The project plan, as a later feature |
 | Useful only at a larger size | Stays in "Production and company scale", with its trigger |
 
