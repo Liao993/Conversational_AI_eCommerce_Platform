@@ -12,10 +12,13 @@ A new project starts with one plan page in Notion, before any feature. This skil
 2. **Choose the goal before the tools.** For each tool, say why it fits and what we give up. Check limits and prices online, since they change. Mark what is not tested yet, and name the fallback.
 3. **Write the page** from the template below, in Notion. Remove the sections the project does not need. Keep the order, so every plan reads the same way.
 4. **Put the decisions first.** One table at the top holds every open choice, about seven at most: your recommendation and what it gives up. There is no column for the user's answer, because the user comments on the recommendation.
-5. **Review in rounds.** The user comments on the recommendations and says so in chat. Reply in each thread in about 6 lines or less, update the table in the same round, start an agreed recommendation with "Agreed (date)", and list what changed below it, so the user reviews only that part. Start a new round only when a real decision is still open. Do not resolve the user's threads unless they ask: the user resolves one when satisfied, and resolving is not approval.
-6. **Finish.** When the user says "confirmed", put the date at the top. Record the choices that are expensive to reverse as the first ADRs in the repo. Create feature pages one at a time, only when each feature starts.
+5. **Review in rounds.** The user comments on the recommendations and says so in chat. Reply in each thread in about 6 lines or less, update the table in the same round, start an agreed recommendation with "Agreed (date)", and list what changed below it, so the user reviews only that part. Start a new round only when a real decision is still open. Change commented text with small edits, because rewriting the block cuts the thread loose from the page. If that happens, put the answer on the page too. Do not resolve the user's threads unless they ask: the user resolves one when satisfied, and resolving is not approval.
+6. **Finish.** When the user says "confirmed", put the date at the top. Record the choices that are expensive to reverse as the first ADRs in the repo. Then create a short page for every feature, all in one go: goal, subfeatures, done when, and the user's part, copied from the feature table. Write no build details yet. `feature-plan` adds them just before each build, because details written early go out of date.
 
 ## Rules
+- **Show what the user should read, and close what only an agent needs.** Agent text goes in a closed toggle titled "For the agent (you can skip this)". Drop what neither of them needs.
+- **Say each thing once.** The plan says what is built, why, and in which order, and the feature table is all it says about a feature. How it is built goes on the feature page.
+- **Keep features small.** One feature has one topic, two or three subfeatures, and fits the time the user has in about a week. Split it when its parts are not connected. Each one ends with a release, so nothing piles up until the end.
 - The agent merges its own pull requests, so do not plan more manual steps than that. Every production release stays behind the user's approval.
 - List the setup only the user can do once, for this project, in section 12: where it is done, and how to check it. Put it all first, so the agent can then work without waiting.
 - The Notion page is the only master. Edit it in place and never start a second version. A public repo can hold a short version: goal, features and status. Do not link the plan from `AGENTS.md` or from feature pages, because an agent may open it and spend tokens on it.
@@ -54,11 +57,13 @@ Text in *italics* is a note for the writer. Remove it from the finished page.
 
 ## 2. Features
 
-*One numbered list, in build order. Put a thin version of the whole product early, so problems with login, permissions and limits show up before the large parts are built. S is one pull request, M is two or three, L is four or more.*
+*One table, in build order, and the only place in the plan that describes the features. Put a thin version of the whole product early, so problems with login, permissions and limits show up before the large parts are built.*
 
-| ID | Feature | Result for the user | Size | Status |
-| --- | --- | --- | --- | --- |
-| F01 | Project setup | The project runs locally, the checks pass in CI, and the template is tailored to this plan: rules in `AGENTS.md`, blocked actions, check command and agent plugins | | Next |
+| Feature and subfeatures | What works afterwards | Done when | Your part |
+| --- | --- | --- | --- |
+| **F1 Project setup**: 1.1 Name, 1.2 Name | The project runs locally, the checks pass in CI, and the template is tailored to this plan: rules in `AGENTS.md`, blocked actions, check command and agent plugins | *Something you can check* | *Only what a person must do* |
+
+*Then two lines: after which feature there is something to show, and what to cut first if time gets short.*
 
 ## 3. Architecture
 
@@ -72,7 +77,19 @@ Text in *italics* is a note for the writer. Remove it from the finished page.
 | --- | --- | --- | --- | --- |
 | | | | | |
 
-## 5. Foundation that outlives the agent
+## 5. How we work
+
+| Step | Who | Finished when |
+| --- | --- | --- |
+| 1. Confirm this plan | You | You write "confirmed" |
+| 2. Short pages for all features | Agent | You have read them |
+| 3. Full Feature plan, just before its build | Agent | You write "approve F1" |
+| 4. Build one subfeature at a time | Agent | You have read its files and write "1.1 done" |
+| 5. Review & Learning | Agent, then you | You write "done" |
+
+*Put sections 6 to 9 in one closed toggle titled "For the agent (you can skip this)".*
+
+## 6. Foundation that outlives the agent
 
 *The project should keep working when you switch from one coding agent to another. Each layer lives in the repo or in Notion, not inside one agent.*
 
@@ -86,7 +103,7 @@ Text in *italics* is a note for the writer. Remove it from the finished page.
 
 *Files for one agent only, such as `.claude/settings.json`, should be thin. They point to the shared rules or enforce them.*
 
-## 6. Environments and releases
+## 7. Environments and releases
 
 | | Dev | Prod |
 | --- | --- | --- |
@@ -99,7 +116,7 @@ Text in *italics* is a note for the writer. Remove it from the finished page.
 
 **Way back:** *how to return to the previous version.*
 
-## 7. Agent access and secrets
+## 8. Agent access and secrets
 
 | Level | Actions |
 | --- | --- |
@@ -109,7 +126,7 @@ Text in *italics* is a note for the writer. Remove it from the finished page.
 
 *Say where each secret is stored and who can use it. Never write a secret in Notion, in chat or in the repo. Prefer a login without a stored secret where the platform offers one.*
 
-## 8. Testing
+## 9. Testing
 
 **Rule:** a test must protect data or a decision. If nobody would act when it fails, delete it.
 
@@ -119,18 +136,6 @@ Text in *italics* is a note for the writer. Remove it from the finished page.
 | Integration | | *The dev sample* | *Dev, when the pipeline changes* |
 | Release | | *Prod, read-only* | *After each release* |
 | AI, if the project has any | *Right answer, right source, right refusal* | *Fixed questions, some kept hidden* | *Before each release that changes the AI part* |
-
-## 9. Features in detail
-
-*A few lines each. The Feature plan adds the rest when the feature starts.*
-
-### F01 [Name]
-
-- **Goal:**
-- **What we build:**
-- **Done when:** *something you can check*
-- **Your actions:** *only what a person must do*
-- **You learn:**
 
 ## 10. Success criteria
 

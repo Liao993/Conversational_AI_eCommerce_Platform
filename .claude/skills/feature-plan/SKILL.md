@@ -20,7 +20,7 @@ With separate approvals, apply the table to the subfeature the user names, or el
 
 ## Start
 1. Every feature starts from a confirmed project plan in Notion. If there is none, stop and use the `project-plan` skill.
-2. Start from the feature page. If the feature has no page yet, create the row from the "AI Agent Cowork Template" and name it with its number and title, for example "F1.2 User login". Create feature pages one at a time, only when each feature starts. If the project has no such database, ask where feature pages should go.
+2. Start from the feature page. If the feature has no page yet, create the row from the "AI Agent Cowork Template" and name it with its number and title, for example "F1.2 User login". Right after the project plan is confirmed, every feature gets a short page: only the Goal section of its Feature plan, with "Short page, not approved" in the top line. The decisions and the Implementation page follow just before the build, because details written early go out of date. The user reads all short pages in one go, and that is not an approval to build. If the project has no such database, ask where feature pages should go.
 3. Read the feature page, then only the subpage for the current phase. Read only the parts of the project plan that this feature needs.
 
 ## Research, only when needed
