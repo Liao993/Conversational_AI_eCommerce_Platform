@@ -18,6 +18,7 @@ A new project starts with one plan page in Notion, before any feature. This skil
 ## Comments in rounds
 These rules are the same in `project-plan`, `feature-plan` and `feature-review`, and apply to every page the user reads: the project plan, the Feature plan, Implementation with its subfeature pages, and Review & Learning. "Chat" is the conversation with the agent: the project chat or a thread, or the terminal.
 - **Two places to ask.** The user asks in chat when a step blocks them, and gets the answer right away. Questions to understand something go in comments, collected over the whole page and answered in one round. That keeps the answers next to the text and saves tokens.
+- **The agent's questions are in Notion too.** The user may have only a phone for chat and read on a computer in Notion. So everything needed to decide is on the page, and chat gets one or two lines with the link. The user answers in a comment there and sends a short word in chat, such as "check F1.2". With that word, the yes or no in the comment counts as said in chat.
 - **Start of a round.** The user comments on the whole page in Notion, which does not notify the agent, and then writes "check the plan" or "check F1.2" in chat. Do not answer before that, while the user is still typing.
 - **Answer where the comment is.** Read all open comments with the comment tool, which quotes the text each one belongs to. Answer every one in its own thread, in about 6 lines or less, with a small example. If it needs more, change the page and point to it. Never add a section with answers to the page. Say what you would improve and why, and disagree when you have a reason.
 - **Change the page in the same round,** once, in every place the answer affects, so the page says one thing. Edit in place and never create a new page per change. Change what the comment asks for and keep the rest of the layout.
@@ -110,7 +111,7 @@ Text in *italics* is a note for the writer. Remove it from the finished page.
 | Resolve a comment when you understand the answer, or reply to ask more | Starts its reply with "Done:" when the comment only asked for an edit, so you can close it right away |
 | Ask in chat when a step blocks you. Ask in comments when you want to understand something | Answers in chat right away. Answers all comments of a page in one round |
 | Ask anything, also what you will need later | Writes what matters for building into the page, so resolving a comment loses nothing |
-| Say yes or no when something new comes up during a build | Stops, proposes where it belongs, and after your yes updates this plan and the feature pages itself |
+| Say yes or no when something new comes up during a build: in a Notion comment, then "check F1" in chat, which is short enough for a phone | Writes the question under "Waiting for you" in Notion and sends only the link in chat. After your yes it updates this plan and the feature pages itself |
 | Write "confirmed", "approve F1", "1.1 done" or "done" | Goes to the next step. Nothing else counts as a yes |
 
 *Put sections 6 to 9 in one closed toggle titled "For the agent (you can skip this)". End it with "Notes for the Feature plans": one line per feature with what came up in the comments and matters for its build.*
