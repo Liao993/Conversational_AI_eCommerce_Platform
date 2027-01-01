@@ -5,43 +5,40 @@ description: "Write or review the plan for a whole project in Notion, with the u
 
 # Project plan
 
-A new project starts with one plan page in Notion, before any feature. This skill ends when the user says "confirmed". After that, each feature goes through three skills: `feature-plan`, `feature-build` and `feature-review`.
+A new project starts with one plan page in Notion, before any feature. This skill ends when the user says "confirmed". After that, each feature goes through `feature-plan`, `feature-build` and `feature-review`.
 
 ## Steps
 1. **Learn the goal.** Read what exists: the user's messages, the repo, and earlier plans. Ask only what you cannot find out and what would change the plan. For a brand-new idea, brainstorm in chat first: the problem, who it is for, what the user wants to learn, the limits (time, money, tools), and two or three options with your recommendation. Write the page only after the user picks a direction.
 2. **Choose the goal before the tools.** For each tool, say why it fits and what we give up. Check limits and prices online, since they change. Mark what is not tested yet, and name the fallback.
-3. **Write the page** from the template below, in Notion. Remove the sections the project does not need. Keep the order, so every plan reads the same way.
-4. **Put the decisions first.** One table at the top holds every open choice, about seven at most: your recommendation and what it gives up. There is no column for the user's answer, because the user comments on the recommendation.
-5. **Review in rounds.** The user comments in Notion and writes "check the plan" in chat. Follow "Comments in rounds" below. Update the decision table in the same round, and start an agreed recommendation with "Agreed (date)". Start a new round only when a real decision is still open.
-6. **Finish.** When the user says "confirmed", put the date at the top. Record the choices that are expensive to reverse as the first ADRs in the repo. Then create a short page for every feature, all in one go: goal, subfeatures, done when, and the user's part, copied from the feature table. Write no build details yet. `feature-plan` adds them just before each build, because details written early go out of date.
+3. **Write the page** from the template below. Remove the sections the project does not need, and keep the order.
+4. **Put the decisions first.** One table at the top holds every open choice, about seven at most: your recommendation and what it gives up. There is no column for the user's answer, because the user comments on the recommendation. An agreed one starts with "Agreed (date)".
+5. **Review in rounds,** as in "Comments in rounds". Start a new round only when a real decision is still open.
+6. **Finish.** When the user says "confirmed", make the final version and put the date at the top. Record the choices that are expensive to reverse as the first ADRs in the repo. Then create a short page for every feature in one go, as in "Start" of `feature-plan`.
 
 ## Comments in rounds
-These rules are the same in `project-plan`, `feature-plan` and `feature-review`, and apply to every page the user reads: the project plan, the Feature plan, Implementation with its subfeature pages, and Review & Learning. "Chat" is the conversation with the agent: the project chat or a thread, or the terminal.
-- **Two places to ask.** The user asks in chat when a step blocks them, and gets the answer right away. Questions to understand something go in comments, collected over the whole page and answered in one round. That keeps the answers next to the text and saves tokens.
-- **The agent's questions are in Notion too.** The user may have only a phone for chat and read on a computer in Notion. So everything needed to decide is on the page, and chat gets one or two lines with the link. The user answers in a comment there and sends a short word in chat, such as "check F1.2". With that word, the yes or no in the comment counts as said in chat.
-- **Start of a round.** The user comments on the whole page in Notion, which does not notify the agent, and then writes "check the plan" or "check F1.2" in chat. Do not answer before that, while the user is still typing.
-- **Answer where the comment is.** Read all open comments with the comment tool, which quotes the text each one belongs to. Answer every one in its own thread, in about 6 lines or less, with a small example. If it needs more, change the page and point to it. Never add a section with answers to the page. Say what you would improve and why, and disagree when you have a reason.
-- **Change the page in the same round,** once, in every place the answer affects, so the page says one thing. Edit in place and never create a new page per change. Change what the comment asks for and keep the rest of the layout.
-- **A question that only asks to understand** is answered in its thread, and the page stays as it is. Change the page only if it was wrong or unclear, or if the answer matters for a later build. This is the usual case on a Review & Learning page.
-- **Show what changed.** Highlight the changed text in yellow, and remove the yellow of the round before. If the page has a change log, add one line: date, what, why. If a round rewrites most of the page, say so in chat and highlight only what the user must decide.
-- **Keep what was learned.** Before a thread is resolved, write everything in it that matters for building into the page: open if the user should know it, in the closed agent toggle if only an agent needs it. In a project plan, put it there as "Notes for the Feature plans", one line per feature. Nobody reads old comments during a build.
-- **Who resolves.** The user resolves a thread, and that means "I understand". A reply to a comment that only asked for an edit starts with "Done:", so the user can close it without reading on. The agent resolves those itself when its Notion connection can; on plans below Business it can't. Reply in a thread to keep it open. Resolving is not an approval, and an open thread does not stop one.
-- **Keep threads attached.** Change commented text with small edits after you replied, because replacing the block or the table row cuts the thread loose from the page. If that happens, post the answer again as a new comment on the new text.
-- **Chat stays short:** one message per round, with what changed and what to read next. A question asked in chat is answered in chat.
-- **Final version.** The page is clean before anything is built: no yellow, no open comments. If a few are still open and the user asks for the final version, do not start another round. Answer them, write what matters into the page, remove the yellow and resolve them. If the connection can't resolve, send the links of the open ones so the user can close them. Ask first only if a comment would change the scope, the cost or a decision.
-- **Next step** only after the user's own words in chat: "confirmed", "approve F1.2", "1.1 done" or "done". Silence, a question or a resolved comment is not a yes. The newest answer wins.
+*The same text is in `project-plan`, `feature-plan` and `feature-review`. It applies to every Notion page the user reads, Implementation too. "Chat" is the project chat, a thread or the terminal.*
+
+1. **Start.** The user comments on the whole page, then writes "check the plan" or "check F2" in chat. Notion does not notify the agent. Don't answer earlier, while the user is still typing.
+2. **Answer each comment in its own thread,** in about 6 lines or less, with a small example. If it needs more, change the page and point to it. Disagree when you have a reason. If the comment only asked for an edit, start with "Done:", so the user can close it without reading on. Never add a section with answers to the page.
+3. **Change the page in the same round,** in every place the answer affects, and keep the rest of the layout. A question that only asks to understand changes nothing, unless the page was wrong or unclear, or the answer matters for a later build.
+4. **Keep threads attached.** Reply first, then make small edits in place. Replacing a commented block or table row cuts its thread loose. If that happens, post the answer again as a new comment on the new text.
+5. **Show what changed.** Mark it yellow, remove the yellow of the round before, and add one change log line if the page has a log. If most of the page is new, say so in chat and mark only what the user must decide.
+6. **Write what matters for the build into the page,** because nobody reads old comments later: open if the user should know it, else in the closed agent toggle. In a project plan that is "Notes for the Feature plans", one line per feature.
+7. **Closing a thread.** The user resolves it, which means "I understand" and is not an approval. A reply keeps it open. The agent resolves the "Done:" ones itself if its connection can (Notion plans below Business can't).
+8. **Final version.** When the user approves or asks for the final version, don't start another round, even if threads are open. Answer them, mark open recommendations as agreed, remove all yellow, and resolve the threads or send their links. Ask first only if a comment would change the scope, the cost or a decision.
+
+**Where to ask.** The user asks in chat when a step blocks them, and gets the answer there right away. Everything else goes in comments. The agent's questions go on the page too, complete enough to decide, because the user may have only a phone for chat. Chat gets one or two lines with the link: what changed and what to read next. A yes or no in a comment counts once the user writes "check F2" in chat.
+
+**Next step** only after the user's own words in chat: "confirmed", "approve F2", "2.1 done" or "done". Silence, a question or a resolved comment is not a yes. The newest answer wins.
 
 ## Rules
-- **Show what the user should read, and close what only an agent needs.** Agent text goes in a closed toggle titled "For the agent (you can skip this)". Drop what neither of them needs.
+- **Show what the user should read, and close what only an agent needs,** in a toggle titled "For the agent (you can skip this)". Drop what neither of them needs.
 - **Say each thing once.** The plan says what is built, why, and in which order, and the feature table is all it says about a feature. How it is built goes on the feature page.
-- **Keep features small.** One feature has one topic, two or three subfeatures, and fits the time the user has in about a week. Split it when its parts are not connected. Each one ends with a release, so nothing piles up until the end.
-- The agent merges its own pull requests, so do not plan more manual steps than that. Every production release stays behind the user's approval.
-- List the setup only the user can do once, for this project, in section 12: where it is done, and how to check it. Put it all first, so the agent can then work without waiting.
-- The Notion page is the only master. Edit it in place and never start a second version. A public repo can hold a short version: goal, features and status. Do not link the plan from `AGENTS.md` or from feature pages, because an agent may open it and spend tokens on it.
-- Nothing is built before "confirmed". A question or silence is not a confirmation.
-- Never put secrets in Notion, chat or the repo. Say where to store them.
-- Do not write an assumption as a fact. Say what you checked and what you did not.
-- After confirmation, a change to scope, stack or cost goes on this page: highlight it, mark it "Updated (date)", and add one change log line. Changes to one feature go on its own pages. The user's yes in chat is enough, also during a build, and the plan does not need a new "confirmed".
+- **Keep features small.** One feature has one topic, two or three subfeatures, and fits the time the user has in about a week. Split it when its parts are not connected. Each one ends with a release.
+- **Few manual steps.** The agent merges its own pull requests, and every production release waits for the user's approval. List the setup only the user can do in section 12, all before the first feature: where it is done, and how to check it.
+- **One master.** Edit the Notion page in place and never start a second version. A public repo can hold a short version: goal, features and status. Do not link the plan from `AGENTS.md` or from feature pages, because an agent may open it and spend tokens on it.
+- **After confirmation,** a change to scope, stack or cost goes on this page: yellow, "Updated (date)", and one change log line. The user's yes in chat is enough, also during a build. Changes to one feature go on its own pages.
+- **Be honest and safe.** Do not write an assumption as a fact: say what you checked and what you did not. Never put secrets in Notion, chat or the repo; say where to store them.
 
 ## Template
 Text in *italics* is a note for the writer. Remove it from the finished page.
@@ -52,13 +49,11 @@ Text in *italics* is a note for the writer. Remove it from the finished page.
 
 ## Decisions for you
 
-*Always at the top. Only real choices, at most about seven. The agent recommends one option for each. When a row is agreed, keep it as a record and change the plan below to match.*
+*Keep an agreed row as a record, and change the plan below to match.*
 
 | # | Decision | Recommendation | Why, and what we give up |
 | --- | --- | --- | --- |
 | D1 | | | |
-
-*From round 2 on, add "What changed since you last read this" here, in a few lines.*
 
 ## 1. Goal and scope
 
@@ -73,7 +68,7 @@ Text in *italics* is a note for the writer. Remove it from the finished page.
 
 ## 2. Features
 
-*One table, in build order, and the only place in the plan that describes the features. Put a thin version of the whole product early, so problems with login, permissions and limits show up before the large parts are built.*
+*One table, in build order. Put a thin version of the whole product early, so problems with login, permissions and limits show up before the large parts are built.*
 
 | Feature and subfeatures | What works afterwards | Done when | Your part |
 | --- | --- | --- | --- |
@@ -86,8 +81,6 @@ Text in *italics* is a note for the writer. Remove it from the finished page.
 *One diagram and a few lines on how the parts connect.*
 
 ## 4. Tools and trade-offs
-
-*Choose the goal first, then the tool. Mark anything that is not tested yet, and name the fallback.*
 
 | Layer | Tool | Why | What we give up | Tested? |
 | --- | --- | --- | --- | --- |
@@ -107,11 +100,10 @@ Text in *italics* is a note for the writer. Remove it from the finished page.
 
 | You | The agent |
 | --- | --- |
-| Comment in Notion, then write "check the plan" or "check F1" in chat | Answers each comment in its own thread, changes the page, and marks the changes in yellow. In chat it says only what to read next |
-| Resolve a comment when you understand the answer, or reply to ask more | Starts its reply with "Done:" when the comment only asked for an edit, so you can close it right away |
+| Comment in Notion, then write "check the plan" or "check F1" in chat | Answers each comment in its own thread, changes the page, marks the changes in yellow, and writes what matters for building into the page |
+| Resolve a comment when you understand the answer, or reply to ask more | Starts with "Done:" when the comment only asked for an edit, so you can close it right away |
 | Ask in chat when a step blocks you. Ask in comments when you want to understand something | Answers in chat right away. Answers all comments of a page in one round |
-| Ask anything, also what you will need later | Writes what matters for building into the page, so resolving a comment loses nothing |
-| Say yes or no when something new comes up during a build: in a Notion comment, then "check F1" in chat, which is short enough for a phone | Writes the question under "Waiting for you" in Notion and sends only the link in chat. After your yes it updates this plan and the feature pages itself |
+| Say yes or no when something new comes up during a build: in a Notion comment, then "check F1" in chat | Asks under "Waiting for you" in Notion and sends only the link in chat. After your yes it updates this plan and the feature pages itself |
 | Write "confirmed", "approve F1", "1.1 done" or "done" | Goes to the next step. Nothing else counts as a yes |
 
 *Put sections 6 to 9 in one closed toggle titled "For the agent (you can skip this)". End it with "Notes for the Feature plans": one line per feature with what came up in the comments and matters for its build.*
@@ -170,8 +162,6 @@ Text in *italics* is a note for the writer. Remove it from the finished page.
 
 ## 11. Limits, risks and open checks
 
-*Say what has not been tested yet. Do not write an assumption as a fact.*
-
 | Limit or risk | What we do |
 | --- | --- |
 | | |
@@ -192,7 +182,7 @@ Text in *italics* is a note for the writer. Remove it from the finished page.
 
 ## 13. Change log
 
-*One line per change after the plan is confirmed. Notion's page history keeps the earlier drafts.*
+*One line per review round, and one per change after the plan is confirmed. Notion's page history keeps the earlier drafts.*
 
 | Date | What changed | Why |
 | --- | --- | --- |
