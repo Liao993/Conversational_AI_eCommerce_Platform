@@ -115,3 +115,24 @@ A Dependabot run can sign in to Google and run the dbt tests, so monthly updates
 ### What this workflow can't change
 - **Grants on the billing account.** `sa-terraform` may manage budgets, not who may see the billing account. Such a change runs in Cloud Shell.
 - **A new Google service.** `infra/bootstrap.sh` turns services on, so it runs again in Cloud Shell.
+
+### The test run
+The first [Infra run](https://github.com/Liao993/Conversational_AI_eCommerce_Platform/actions/runs/53049557913) failed at `plan`, as expected before the grant. The owner applied the grant in Cloud Shell. The agent then could not start the run again: GitHub refuses rerun and manual start from a thread (HTTP 403), so the owner clicked "Re-run all jobs". `plan` said `No changes`, `apply` waited for the click in `infra`, and then changed nothing (0 added, 0 changed, 0 destroyed). **Lesson:** a step that needs a run restarted is the owner's step, and the plan should say so.
+
+### The first Dependabot update
+Pull request 9 moved `google-github-actions/auth` from 3.0.0 to 3.1.0. It edits `release.yml` and `infra.yml`, so its merge started both a release and an Infra run, and each waited for a click. Both passed: the [release](https://github.com/Liao993/Conversational_AI_eCommerce_Platform/actions/runs/53057714666) and the [Infra run](https://github.com/Liao993/Conversational_AI_eCommerce_Platform/actions/runs/53057714667).
+
+## Proof for each "Done when" point
+
+| Point | Proof |
+| --- | --- |
+| The first model reached `analytics_prod` after a click | [Release run](https://github.com/Liao993/Conversational_AI_eCommerce_Platform/actions/runs/53050189174) |
+| A pull request with a failing test can't be merged | [Pull request 2](https://github.com/Liao993/Conversational_AI_eCommerce_Platform/pull/2), refused |
+| Budget and quota show the right numbers | Checked by the owner in the console (step 10) |
+| A query over the byte cap is refused, with its cost recorded | [Live test](https://github.com/Liao993/Conversational_AI_eCommerce_Platform/actions/runs/53046947654) and "The broken moment" above |
+| `sa-dev` writes dev and is refused in prod | Same live test |
+| A branch can't sign in as `sa-prod` | Same live test |
+| A Terraform run waits for a click and reports no changes | [Infra run](https://github.com/Liao993/Conversational_AI_eCommerce_Platform/actions/runs/53049557913) |
+| A new thread finds the rules, skills and tools, and no Databricks login | Checked in a thread on Dec 31: four skills, `uv`, `gcloud`, `bq`, `gh`, no `DATABRICKS_` variable |
+
+One thing did not work: the thread still lists the marketing, design and pdf-viewer plugins, which step 1 and `.claude/settings.json` were meant to turn off.
