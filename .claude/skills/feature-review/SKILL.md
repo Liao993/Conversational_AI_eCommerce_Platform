@@ -16,7 +16,7 @@ Take the first row that fits, and load that skill if it is not this one.
 | Approved, and a build step is still ⬜, also a step of the user | `feature-build` |
 | Every build step ✅ and the user wrote that the last subfeature is done, or comments on the Review & Learning page, or "done" | `feature-review` |
 
-"check F1.2" means the Review page once every build step is ✅, and the Feature plan before that. With separate approvals, apply the table to the subfeature the user names, or else the first unfinished one.
+"check F1.2" means the Review page once every build step is ✅, and before that the Feature plan, Implementation and the subfeature pages. With separate approvals, apply the table to the subfeature the user names, or else the first unfinished one.
 
 ## Start
 1. Read the Feature plan, Implementation with its subfeature pages, Questions & notes, the merged pull requests linked in the build steps, and their test results. Don't read the project plan to write the page.
@@ -55,7 +55,8 @@ The approved plan of a finished feature stays as it is.
 | Useful only at a larger size | Stays in "Production and company scale", with its trigger |
 
 ## Comments in rounds
-These rules are the same in `project-plan`, `feature-plan` and `feature-review`. "Chat" is the conversation with the agent: the project chat or a thread, or the terminal.
+These rules are the same in `project-plan`, `feature-plan` and `feature-review`, and apply to every page the user reads: the project plan, the Feature plan, Implementation with its subfeature pages, and Review & Learning. "Chat" is the conversation with the agent: the project chat or a thread, or the terminal.
+- **Two places to ask.** The user asks in chat when a step blocks them, and gets the answer right away. Questions to understand something go in comments, collected over the whole page and answered in one round. That keeps the answers next to the text and saves tokens.
 - **Start of a round.** The user comments on the whole page in Notion, which does not notify the agent, and then writes "check the plan" or "check F1.2" in chat. Do not answer before that, while the user is still typing.
 - **Answer where the comment is.** Read all open comments with the comment tool, which quotes the text each one belongs to. Answer every one in its own thread, in about 6 lines or less, with a small example. If it needs more, change the page and point to it. Never add a section with answers to the page. Say what you would improve and why, and disagree when you have a reason.
 - **Change the page in the same round,** once, in every place the answer affects, so the page says one thing. Edit in place and never create a new page per change. Change what the comment asks for and keep the rest of the layout.
