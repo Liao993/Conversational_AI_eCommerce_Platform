@@ -26,7 +26,7 @@ Take the first row that fits, and load that skill if it is not this one.
 ## The page
 The building agent writes it as soon as the last build step is ticked, without being asked. The user reads it to learn what was built and to explain it in an interview at the level of a mid to senior engineer. Explain what matters and why, not syntax. Keep the first part a five-minute read: one sentence per cell, tables as wide as the page, only the sections below, and no section that just repeats another.
 
-**The user's questions:** answer every line under "Your questions" inside the section where it fits, as part of the text, not as a list of questions and answers. Use a diagram when it explains faster. Only a question that fits in no section goes at the end of the page, under "Other questions". Then list under "Claude's notes" where each one was answered, and leave the user's own section as it is.
+**The user's questions:** answer every line under "Your questions" inside the section where it fits, as part of the text, not as a list of questions and answers. Put the number where its answer starts, such as (Q3). The page opens with a table "Where your questions are answered": number, a few words, section. If a question has no number, give it the next one in that table and leave the user's section as it is. Use a diagram when it explains faster. Only a question that fits in no section goes at the end of the page, under "Other questions". Leave the user's own section as it is.
 
 Read first:
 
@@ -36,7 +36,7 @@ Read first:
 - **Say it in an interview:** a story of about five sentences (problem, what I did, hardest part, result), then three likely questions as closed toggles with short answers. The user answers out loud before opening each one, and can write "quiz me" for a short practice round in chat. The user does not write the code, so the story says what they decided, ran and checked, and that an AI agent wrote the code.
 - **Explain it back** (in chat, not on the page): when the page is ready, ask the user for one decision, one failure and one trade-off in their own words, without notes. Answer each in a few lines: what was right, what was missing, and what a senior engineer would add. The user can skip it.
 
-Reference, read when needed:
+Reference, read when needed. Put the next three sections inside one closed toggle titled "Reference (open when needed)":
 
 - **Files created or changed:** one table with File, Step, Purpose, Skill and GitHub link, sorted by step. Step is the subfeature and the step, such as "14.2, step 11". Purpose is one sentence: what the file does and why it matters. Skill names the area (DE data engineering, AE analytics engineering, AI AI engineering, SE software engineering) and two to four standard terms that the file really shows, such as "DE: data ingestion, idempotency, ACID writes". Do not list functions or paste code. Under the table, one closed toggle may hold up to six questions to ask when building this again with new data.
 - **What was checked:** at most three lines: what was run, with links to the pull requests that hold the results, what it caught, and what was not tested.
@@ -70,7 +70,8 @@ The approved plan of a finished feature stays as it is.
 
 ## Shared rules
 - A feature is one row in the feature database: a feature page (goal and links only) with the subpages Feature plan (what the user reads and approves), Implementation (how it is built, with the ticks), Questions & notes, and Review & Learning. The status is only in the top line of the Feature plan. Notion keeps why, what and what we learned; GitHub keeps code, proof and docs. Link, do not copy. An older feature without an Implementation page has those sections in its Feature plan.
-- **Questions & notes:** "Your questions" belongs to the user, so never edit or tick it, and do not answer it before the review. "Claude's notes" belongs to the agent: add lines with a targeted edit and never replace the page.
+- **Questions & notes:** "Your questions" belongs to the user, so never edit or tick it, and do not answer it before the review. "Claude's notes" belongs to the agent: add lines with a targeted edit and never replace the page. Questions are numbered Q1, Q2 and so on (parts are Q2a, Q2b), and a number never changes.
+- **Agent text stays closed:** anything written only for an agent, a one-line footer too, goes inside a closed toggle titled "For the agent (you can skip this)". Only what the user has to read or review stays open.
 - Reply in chat with one line and a link; anything long goes in Notion. Explain the problem, the cause and why an option was chosen, briefly and never invented, since this is article material.
 - Never say something works without checking the merged diff and the test results. Link both.
 - Never use the user's admin login or a production login, never deploy to production, and never approve a release. Never put a secret in Notion or chat.
