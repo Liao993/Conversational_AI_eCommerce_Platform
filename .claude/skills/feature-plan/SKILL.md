@@ -99,7 +99,7 @@ Logins, permissions, secrets, uploads and approvals are rows in the build steps 
 ## Shared rules
 *The same text is in the three feature skills.*
 - **Pages.** A feature is one row in the feature database: a feature page (goal and links only) with the subpages Feature plan, Implementation, Questions & notes, and Review & Learning. The status is only in the top line of the Feature plan. Notion keeps why, what and what we learned. GitHub keeps code, proof and docs. Link, do not copy.
-- **The only spec** is the approved Feature plan with its Implementation and subfeature pages, and the Metrics rows it names.
+- **The only spec** is the approved Feature plan with its Implementation and subfeature pages, and the Metrics rows it names. The user's newest answer wins; if unclear, ask.
 - **Questions & notes.** "Your questions" belongs to the user: never edit or tick it, and answer it only in the review. "Claude's notes" belongs to the agent, in a closed toggle: add lines with a small edit and never replace the page. Questions are numbered Q1, Q2a, and a number never changes.
 - **Agent text stays closed,** in a toggle titled "For the agent (you can skip this)". Only what the user has to read stays open.
 - **Write short.** Chat gets one line and a link. Explain the problem, the cause and why an option was chosen, and never invent, since this is article material.

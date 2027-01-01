@@ -43,7 +43,7 @@ Take the first row that fits, and load that skill if it is not this one.
 ## Verify
 - During a step, run only the tests for the code you changed. Run the full check command once before you open the pull request. CI must be green. A repo without CI runs the full check in the session.
 - **Data:** check row counts, keys and nulls in the sandbox. Then compare each number with its range on the Metrics page, and read a few of the highest and lowest rows. Explain or fix a result outside the range, and never widen it just to pass. Use the real input of the release, all of it when it is reachable, because test data does not show a blank row or a duplicate name.
-- When the real files are only on the user's computer, the file check they run there applies the same rules as the release. A file that fails it never reaches a release.
+- When the real files are only on the user's computer, the file check they run there applies the same rules as the release: blank rows, repeated names, keys, missing columns. A file that fails it never reaches a release.
 - **Independent review**, for a pull request that changes data logic, security or access, release or CI setup, or more than about 100 lines of code. Not for wording, docs or ticks. Start one read-only subagent on a mid-size model such as Sonnet; this skill is the user's permission. Give it only the diff, "Done when", "How it is tested" and the metric definitions. Ask for bugs, missed criteria, security or data risks, and numbers that could mislead, not style. Fix what is real and rerun the tests. Do a second round only if a fix changed the design.
 - The pull request has a "Verification" section: commands and results, the CI link, what the review found and how it was fixed, and what was not checked.
 
@@ -90,7 +90,7 @@ The user reads the code of a subfeature before anything else is built.
 ## Shared rules
 *The same text is in the three feature skills.*
 - **Pages.** A feature is one row in the feature database: a feature page (goal and links only) with the subpages Feature plan, Implementation, Questions & notes, and Review & Learning. The status is only in the top line of the Feature plan. Notion keeps why, what and what we learned. GitHub keeps code, proof and docs. Link, do not copy.
-- **The only spec** is the approved Feature plan with its Implementation and subfeature pages, and the Metrics rows it names.
+- **The only spec** is the approved Feature plan with its Implementation and subfeature pages, and the Metrics rows it names. The user's newest answer wins; if unclear, ask.
 - **Questions & notes.** "Your questions" belongs to the user: never edit or tick it, and answer it only in the review. "Claude's notes" belongs to the agent, in a closed toggle: add lines with a small edit and never replace the page. Questions are numbered Q1, Q2a, and a number never changes.
 - **Agent text stays closed,** in a toggle titled "For the agent (you can skip this)". Only what the user has to read stays open.
 - **Write short.** Chat gets one line and a link. Explain the problem, the cause and why an option was chosen, and never invent, since this is article material.
