@@ -16,7 +16,7 @@ Take the first row that fits, and load that skill if it is not this one. "15.1 d
 | Approved, and a build step is still ⬜, also a step of the user | `feature-build` |
 | Every build step ✅ and the user wrote that the last subfeature is done, or comments on the Review & Learning page, or "done" | `feature-review` |
 
-With separate approvals, apply the table to the subfeature the user names, or else the first unfinished one. "check F1.2" means the Review page once every build step is ✅, and the Feature plan before that. The user pastes one link, usually the feature page; "Start" below says which pages to open. A bare link to a feature that is not approved: say so and stop.
+With separate approvals, apply the table to the subfeature the user names, or else the first unfinished one. "check F1.2" means the Review page once every build step is ✅, and before that the Feature plan, Implementation and the subfeature pages. The user pastes one link, usually the feature page; "Start" below says which pages to open. A bare link to a feature that is not approved: say so and stop.
 
 ## Start
 1. From the link, read the Feature plan (the decisions), Implementation (what the subfeatures share, and "Build order"), the page of the subfeature you build (its steps), and "Claude's notes" on Questions & notes, which say what is waiting. If the Feature plan names rows of the Metrics page, read that page too. That subfeature is the one the user names, or else the first one not ticked in "Build order". Leave the other subfeature pages closed. A feature without them has its steps on Implementation, and if "Build order" has no Done column, take the first subfeature with a ⬜ step. Then build from these pages. Never open the project plan during the build, except for "When something new comes up".
@@ -34,7 +34,7 @@ With separate approvals, apply the table to the subfeature the user names, or el
 7. After the merge, tick all steps of that pull request and add its link in one update, without reading the page again. When the subfeature's last step is ticked, tick its row in "Build order" too. On the approved pages, change only the ticks, the links, the change log on the Feature plan, the status of a metric that is now released, and what the user agreed to.
 8. Go on to the next pull request of this session. Do not stop to report progress. At the end of the subfeature, do "Files to read" below.
 
-**Questions during the build:** answer in chat, in a few lines, what the user needs for a step or asks you directly. What they write under "Your questions" is for the review: do not answer it, and do not remind them of it.
+**Questions during the build:** answer in chat, in a few lines, what the user needs for a step or asks you directly. Comments on Implementation or a subfeature page wait until the user writes "check F1.2". Then answer them in one round, between two pull requests, with the "Comments in rounds" rules of `feature-plan`. What they write under "Your questions" is for the review: do not answer it, and do not remind them of it.
 
 ## Files to read, after each subfeature
 When the last step of a subfeature is ticked, the user reads its code before anything else is built.
