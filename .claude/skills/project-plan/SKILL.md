@@ -20,6 +20,7 @@ These rules are the same in `project-plan`, `feature-plan` and `feature-review`.
 - **Start of a round.** The user comments on the whole page in Notion, which does not notify the agent, and then writes "check the plan" or "check F1.2" in chat. Do not answer before that, while the user is still typing.
 - **Answer where the comment is.** Read all open comments with the comment tool, which quotes the text each one belongs to. Answer every one in its own thread, in about 6 lines or less, with a small example. If it needs more, change the page and point to it. Never add a section with answers to the page. Say what you would improve and why, and disagree when you have a reason.
 - **Change the page in the same round,** once, in every place the answer affects, so the page says one thing. Edit in place and never create a new page per change. Change what the comment asks for and keep the rest of the layout.
+- **A question that only asks to understand** is answered in its thread, and the page stays as it is. Change the page only if it was wrong or unclear, or if the answer matters for a later build. This is the usual case on a Review & Learning page.
 - **Show what changed.** Highlight the changed text in yellow, and remove the yellow of the round before. If the page has a change log, add one line: date, what, why. If a round rewrites most of the page, say so in chat and highlight only what the user must decide.
 - **Keep what was learned.** Before a thread is resolved, write everything in it that matters for building into the page: open if the user should know it, in the closed agent toggle if only an agent needs it. In a project plan, put it there as "Notes for the Feature plans", one line per feature. Nobody reads old comments during a build.
 - **Who resolves.** The user resolves a thread, and that means "I understand". A reply to a comment that only asked for an edit starts with "Done:", so the user can close it without reading on. The agent resolves those itself when its Notion connection can; on plans below Business it can't. Reply in a thread to keep it open. Resolving is not an approval, and an open thread does not stop one.
@@ -38,7 +39,7 @@ These rules are the same in `project-plan`, `feature-plan` and `feature-review`.
 - Nothing is built before "confirmed". A question or silence is not a confirmation.
 - Never put secrets in Notion, chat or the repo. Say where to store them.
 - Do not write an assumption as a fact. Say what you checked and what you did not.
-- After confirmation, a change to scope, stack or cost goes on this page: highlight it, mark it "Updated (date)", and add one change log line. Changes to one feature go on its own pages.
+- After confirmation, a change to scope, stack or cost goes on this page: highlight it, mark it "Updated (date)", and add one change log line. Changes to one feature go on its own pages. The user's yes in chat is enough, also during a build, and the plan does not need a new "confirmed".
 
 ## Template
 Text in *italics* is a note for the writer. Remove it from the finished page.
@@ -107,6 +108,7 @@ Text in *italics* is a note for the writer. Remove it from the finished page.
 | Comment in Notion, then write "check the plan" or "check F1" in chat | Answers each comment in its own thread, changes the page, and marks the changes in yellow. In chat it says only what to read next |
 | Resolve a comment when you understand the answer, or reply to ask more | Starts its reply with "Done:" when the comment only asked for an edit, so you can close it right away |
 | Ask anything, also what you will need later | Writes what matters for building into the page, so resolving a comment loses nothing |
+| Say yes or no when something new comes up during a build | Stops, proposes where it belongs, and after your yes updates this plan and the feature pages itself |
 | Write "confirmed", "approve F1", "1.1 done" or "done" | Goes to the next step. Nothing else counts as a yes |
 
 *Put sections 6 to 9 in one closed toggle titled "For the agent (you can skip this)". End it with "Notes for the Feature plans": one line per feature with what came up in the comments and matters for its build.*
